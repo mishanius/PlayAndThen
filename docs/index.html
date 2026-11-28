@@ -1,340 +1,591 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
+<html lang="en" dir="ltr" class=""><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PlayAndThen: learning games for kids during screen time</title>
-<meta name="description" content="PlayAndThen turns screen time into learning time for children aged 3 to 7: a short learning game appears while they watch, then the video continues.">
-<link rel="canonical" href="https://mishanius.github.io/PlayAndThen/">
-<meta property="og:type" content="website">
+<title>Educational games for kids during screen time | PlayAndThen</title>
+<meta name="description" content="Short learning games for children 3 to 7 during YouTube or YouTube Kids, some based on speech therapy games. Parental controls and a language filter.">
+<meta property="og:locale" content="en_US"><meta property="og:type" content="website">
 <meta property="og:url" content="https://mishanius.github.io/PlayAndThen/">
-<meta property="og:title" content="PlayAndThen: learning games for kids during screen time">
-<meta property="og:description" content="A short learning game while your child watches, then the video continues. For kids 3 to 7, on Android.">
+<meta property="og:title" content="Educational games for kids during screen time | PlayAndThen">
+<meta property="og:description" content="Short learning games for children 3 to 7 during YouTube or YouTube Kids, some based on speech therapy games. Parental controls and a language filter.">
 <meta property="og:image" content="https://mishanius.github.io/PlayAndThen/landing/og.jpg">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="500">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PlayAndThen: learning games for kids during screen time">
-<meta name="twitter:description" content="A short learning game while your child watches, then the video continues. For kids 3 to 7, on Android.">
-<meta name="twitter:image" content="https://mishanius.github.io/PlayAndThen/landing/og.jpg">
-<meta name="theme-color" content="#FFE3C4">
+<meta name="theme-color" content="#FFD39E">
 <link rel="icon" type="image/png" sizes="32x32" href="landing/favicon-32.png">
 <link rel="apple-touch-icon" href="landing/icon-180.png">
-<link rel="preload" href="landing/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
-<script>
-  /* Hebrew only by the browser's language or ?lang=he (?lang=en forces English); set before the first paint. */
-  (function () {
-    var q = /[?&]lang=(he|en)\b/.exec(location.search), l = q ? q[1] : '';
-    if (!l) { var n = navigator.languages || [navigator.language || '']; l = /^(he|iw)\b/i.test(n[0] || '') ? 'he' : 'en'; }
-    if (l === 'he') { var h = document.documentElement; h.lang = 'he'; h.dir = 'rtl'; h.className = 'he'; }
-  })();
-</script>
+
 <style>
+/* Fredoka 600 (OFL, landing/OFL.txt), inline so the page also works opened from disk */
 @font-face { font-family: 'Fredoka'; font-weight: 600; font-display: swap; src: url(landing/fredoka-600.woff2) format('woff2'); }
 :root {
-  --ink: #2B3A55; --ink-soft: #46546E; --wall: #FFF4E0; --wall-2: #FFE3C4; --floor: #EDB987; --floor-lip: #F6D2A6;
-  --lip: #DCC7A8; --card: #fff; --red: #FF5A5F; --gold: #FFB400; --teal: #2EC4B6; --blue: #3A86FF; --violet: #8338EC; --pink: #FF70A6;
-  --green: #1E9A5C; --radius: 24px; --toy: 0 8px 0 var(--lip), 0 14px 28px rgba(60, 30, 10, .14);
+  --ink: #2B3A55; --ink-2: #45526B; --cream: #FFF4E0; --sky: #8FD3FF; --sky-2: #CDEEFF; --wood: #E3A867; --wood-2: #C9884B; --wood-lip: #F6D2A6;
+  --red: #FF5A5F; --gold: #FFB400; --teal: #2EC4B6; --blue: #3A86FF; --violet: #8338EC; --pink: #FF70A6;
+  --toyblue: #1F4FB8; --mint: #DDF5E8; --sun: #FFC83D; --lip: #DCC7A8;
+  --ease-out: cubic-bezier(.23, 1, .32, 1); /* entrances and responses */
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1); /* things moving on screen */
+  --tilt: 4deg;
+  --toy: 0 8px 0 var(--lip), 0 16px 30px rgba(60, 30, 10, .16);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html.he body { visibility: hidden; } /* until the Hebrew text is in (the script at the end of the page), so no English flash */
-body {
-  margin: 0; color: var(--ink); background: linear-gradient(180deg, var(--wall) 0, var(--wall-2) 640px, var(--wall) 1400px);
-  font: 400 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Hebrew', Arial, sans-serif;
-  -webkit-text-size-adjust: 100%;
-}
-h1, h2, h3, .brand, .step-n { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; line-height: 1.12; margin: 0; }
-h1 { font-size: clamp(36px, 6vw, 62px); letter-spacing: -.5px; text-wrap: balance; }
-h2 { font-size: clamp(28px, 4vw, 40px); text-wrap: balance; }
-h3 { font-size: 21px; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: var(--cream); font: 400 18px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Hebrew', Arial, sans-serif; overflow-x: hidden; }
+h1, h2, h3, .display { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; margin: 0; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(44px, 6.2vw, 86px); letter-spacing: -1.5px; }
+h2 { font-size: clamp(34px, 5vw, 64px); letter-spacing: -1px; }
+h3 { font-size: 23px; line-height: 1.2; }
 p { margin: 0; }
-a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-a:focus-visible, .badge:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 10px; }
+a, summary { -webkit-tap-highlight-color: transparent; } /* the press scale is the feedback, not a grey box */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+.badge { display: inline-block; margin-inline-start: -16px; } /* the badge art carries its own clear space */
+.badge img { height: 88px; width: auto; }
 
-/* The top bar */
-.top { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; }
-.brand { display: flex; align-items: center; gap: 10px; font-size: 24px; text-decoration: none; }
-.brand img { width: 40px; height: 40px; border-radius: 50%; }
+/* ---------- The hero: the monster's playroom ---------- */
+.hero { position: relative; overflow: hidden; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .22) 0 3px, transparent 3px 64px), linear-gradient(180deg, #FFD39E 0%, #FFE6C4 84%); }
+.top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding-top: 22px; }
+.brand { display: flex; align-items: center; gap: 12px; font: 600 26px/1 'Fredoka', system-ui, sans-serif; text-decoration: none; }
+.brand img { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 3px #fff; }
+.hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; min-height: 660px; }
+.hero-copy { padding: 64px 0 250px; }
+.hero-copy .lede { margin-top: 24px; font-size: 21px; max-width: 30em; text-wrap: pretty; }
+.hero-copy .cta { margin-top: 28px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
+.free-pill { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: #fff; font: 600 16px/1.3 'Fredoka', system-ui, sans-serif; box-shadow: 0 4px 0 rgba(43, 58, 85, .15); }
+.free-pill i { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: #23A566; box-shadow: 0 0 0 3px #CFF3DF; }
+.pill-short { display: none; }
+.scene { position: relative; height: 660px; }
+.phone { position: absolute; z-index: 4; bottom: 150px; inset-inline-end: 2%; width: 285px; padding: 12px; border-radius: 44px; background: var(--ink);
+  box-shadow: 0 30px 50px -10px rgba(30, 60, 100, .35); transform: rotate(var(--tilt)); }
+html.he .phone { --tilt: -4deg; }
+.phone .screen { position: relative; overflow: hidden; border-radius: 33px; height: 0; padding-bottom: 153.7%; background: #1D273C; } /* 540:830, without aspect-ratio for old phones */
+.phone .video, .phone .shot { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.phone .prog { transform: scaleX(.36); transform-origin: 34px 0; } .phone .thumb { transform: translateX(170px); } .phone .pause { opacity: 0; }
+.phone .shot { display: block; border-radius: 33px; background: center / cover no-repeat; }
+.monster { position: absolute; z-index: 3; bottom: 132px; inset-inline-start: -4%; width: 380px; transform-origin: 50% 100%; }
+html.he .monster { scale: -1 1; } /* the separate scale property: it never fights the land and breathe transforms */
+.monster, .end .mon { display: block; background: url(landing/monster.webp) center / contain no-repeat; }
+.monster::before, .end .mon::before { content: ''; display: block; padding-bottom: 100.8%; } /* the art's 520 x 524 */
+.phone .shot { transform: none; } /* the still frame without motion: the game */
+.shadow { position: absolute; z-index: 2; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, rgba(60, 30, 10, .3), rgba(60, 30, 10, 0) 70%); }
+.shadow.s-mon { bottom: 126px; inset-inline-start: 4%; width: 260px; } .shadow.s-phone { bottom: 140px; inset-inline-end: 4%; width: 240px; }
+.balloon { position: absolute; z-index: 2; width: 78px; }
+.balloon.b1 { bottom: 500px; inset-inline-start: 0; } .balloon.b2 { bottom: 540px; inset-inline-start: 13%; width: 66px; } .balloon.b3 { bottom: 486px; inset-inline-start: 25%; width: 60px; }
+.floor { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 168px;
+  background: linear-gradient(#B97A40, #B97A40) top / 100% 16px no-repeat, linear-gradient(#F6D2A6, #F6D2A6) 0 16px / 100% 6px no-repeat,
+              repeating-linear-gradient(90deg, #E3A867 0 180px, #D99A58 180px 183px); box-shadow: inset 0 4px 0 var(--ink); }
+.blocks { position: absolute; z-index: 3; bottom: 104px; inset-inline-start: 0; display: flex; gap: 6px; align-items: flex-end; }
+.blocks::after { content: ''; position: absolute; z-index: -1; left: -10px; right: -10px; bottom: -10px; height: 22px; border-radius: 50%; background: radial-gradient(ellipse, rgba(60, 30, 10, .28), rgba(60, 30, 10, 0) 70%); }
+.block { width: 62px; height: 62px; border-radius: 12px; border: 4px solid var(--ink); display: grid; place-items: center; font: 600 34px/1 'Fredoka', system-ui, sans-serif; color: #fff;
+  box-shadow: inset -7px -7px 0 rgba(0, 0, 0, .14); }
+.block.k1 { background: var(--red); transform: rotate(-6deg); } .block.k2 { background: var(--blue); width: 72px; height: 72px; } .block.k3 { background: var(--gold); color: var(--ink); transform: rotate(5deg); }
+.block.k4 { position: absolute; bottom: 62px; inset-inline-start: 36px; background: var(--teal); color: var(--ink); width: 56px; height: 56px; transform: rotate(-3deg); }
 
-/* The hero: the playroom, with the phone and the monster standing on its floor */
-.hero { position: relative; overflow: hidden; padding-bottom: 0; }
-.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 32px; align-items: end; }
-.hero-copy { padding: 40px 0 120px; }
-.hero-copy .lede { text-wrap: pretty; margin-top: 20px; font-size: 20px; color: var(--ink-soft); max-width: 34em; }
-.hero-copy .note { margin-top: 18px; font-size: 16px; color: var(--ink-soft); }
-.badge { display: inline-block; margin-top: 22px; margin-inline-start: -14px; } /* the badge art has its own clear space */
-.badge img { height: 84px; width: auto; }
-.scene { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 8px; padding-bottom: 54px; }
-.scene::after { /* the floor under them, with its light top edge */
-  content: ''; position: absolute; left: -200vw; right: -200vw; bottom: 0; height: 70px;
-  background: linear-gradient(var(--floor-lip), var(--floor-lip)) top / 100% 7px no-repeat, var(--floor);
-}
-.phone { position: relative; z-index: 1; width: min(270px, 62vw); padding: 11px; border-radius: 40px; background: var(--ink);
-  box-shadow: 0 18px 0 rgba(60, 30, 10, .14), 0 28px 50px rgba(60, 30, 10, .22); margin-bottom: -16px; }
-.phone img { border-radius: 30px; width: 100%; }
-.monster { position: relative; z-index: 2; width: min(230px, 44vw); margin-inline-start: -52px; margin-bottom: -8px; }
+/* ---------- Sections: colour blocks stacked like sheets of card ---------- */
+.block-s { position: relative; border-radius: 56px 56px 0 0; margin-top: -56px; padding: 104px 0 120px; }
+.s-cream { background: #FFFBF3; z-index: 4; }
+#how h2, #how .lead, #games > .wrap > h2, #games > .wrap > .lead, #parents h2, #parents .lead { text-align: center; margin-inline: auto; }
+#games .shelf-head { justify-content: center; }
+.s-lang { background: #ECE5FF; z-index: 5; }
+.s-ready { background: #FFE9D3; z-index: 6; }
+#school h2, #school .lead { text-align: center; margin-inline: auto; }
+.st-note { margin: 30px auto 0; max-width: 40em; text-align: center; font-size: 16.5px; color: var(--ink-2); text-wrap: pretty; } /* the owner's wording, as given */
+.skills { list-style: none; margin: 36px auto 0; padding: 0; max-width: 900px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.skills li { padding: 10px 18px; border-radius: 999px; background: #fff; border: 3px solid var(--ink); font: 600 18px/1.2 'Fredoka', system-ui, sans-serif; box-shadow: 0 4px 0 #F1C9A0; }
+.skills li:nth-child(6n+1) { background: #FFE1E2; } .skills li:nth-child(6n+2) { background: #FFF1C9; } .skills li:nth-child(6n+3) { background: #D9F5F1; }
+.skills li:nth-child(6n+4) { background: #DCE8FF; } .skills li:nth-child(6n+5) { background: #EBDDFF; } .skills li:nth-child(6n) { background: #FFE0EE; }
+.s-blue { background: var(--toyblue); color: #fff; z-index: 7; }
+.s-cream2 { background: var(--cream); z-index: 8; }
+.s-mint { background: var(--mint); z-index: 9; }
+.s-sun { background: var(--sun); z-index: 11; padding-bottom: 0; }
+.lead { margin-top: 18px; font-size: 20px; max-width: 36em; text-wrap: pretty; }
+.s-blue .lead { color: #E4ECFF; }
 
-/* Sections */
-section { padding: 84px 0; }
-.kicker { font-size: 18px; color: var(--ink-soft); margin-top: 12px; max-width: 40em; }
+/* How it works: three moments in order, joined by a dotted path */
+.steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; position: relative; }
+.steps::before { content: ''; position: absolute; top: 46px; left: 12%; right: 12%; border-top: 4px dotted #D9B98C; }
+.step { position: relative; text-align: center; }
+.step .n { position: relative; z-index: 1; width: 92px; height: 92px; margin: 0 auto 20px; border-radius: 28px; display: grid; place-items: center; border: 4px solid var(--ink);
+  font: 600 46px/1 'Fredoka', system-ui, sans-serif; box-shadow: 0 8px 0 rgba(43, 58, 85, .18); }
+.step:nth-child(1) .n { background: #FF8A8E; transform: rotate(-4deg); } .step:nth-child(2) .n { background: #7FB0FF; } .step:nth-child(3) .n { background: #5FD6CA; transform: rotate(4deg); }
+.step p { margin: 10px auto 0; max-width: 19em; color: var(--ink-2); }
+.a11y { margin: 52px auto 0; max-width: 46em; text-align: center; font-size: 16px; color: var(--ink-2); }
 
-/* How it works: 3 steps in order */
-.steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-.step { background: var(--card); border-radius: var(--radius); box-shadow: var(--toy); padding: 26px 24px 28px; }
-.step-n { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%;
-  font-size: 28px; color: var(--ink); border: 3px solid var(--ink); margin-bottom: 14px; }
-.step:nth-child(1) .step-n { background: #FF7F83; } .step:nth-child(2) .step-n { background: #74A7FF; } /* lighter red and blue: ink reads 4.5:1 */ .step:nth-child(3) .step-n { background: var(--teal); }
-.step p { margin-top: 8px; color: var(--ink-soft); }
+/* The language filter: three moments drawn as small app pieces, joined by a dotted path */
+.lang-head { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+#languages .lead { text-align: center; margin-inline: auto; }
+.flow { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; position: relative; }
+.panel { position: relative; background: #fff; border-radius: 26px; padding: 22px 22px 26px; box-shadow: 0 8px 0 #D6CBF5, 0 18px 30px rgba(60, 40, 120, .14); }
+.panel-t { font: 600 21px/1.2 'Fredoka', system-ui, sans-serif; text-align: center; }
+.panel:first-child .ui { flex-direction: column; gap: 8px; } /* the three chips as one column: never two and an orphan */
+.panel:first-child .chip { min-width: 8.5em; justify-content: center; }
+.panel .ui { margin-top: 18px; min-height: 120px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; border: 2.5px solid var(--ink); font: 600 17px/1 'Fredoka', system-ui, sans-serif; color: #6B6280; background: #F4F1FB; }
+.chip svg { width: 18px; height: 18px; } .chip.on { background: #DDF6E8; color: #135F3A; }
+.vid { position: relative; width: 100%; max-width: 240px; border-radius: 16px; overflow: hidden; border: 3px solid var(--ink); }
+.vid svg { display: block; width: 100%; height: auto; filter: saturate(.6); opacity: .7; }
+.vid .tag { position: absolute; top: 10px; inset-inline-start: 10px; padding: 4px 10px; border-radius: 8px; background: rgba(43, 58, 85, .85); color: #fff; font-size: 14px; font-weight: 600; }
+.vid .skip { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%) rotate(-6deg); padding: 6px 16px; border-radius: 10px; background: #fff; border: 3px solid var(--ink); font: 600 19px/1 'Fredoka', system-ui, sans-serif; box-shadow: 0 4px 0 rgba(43, 58, 85, .2); }
+.search { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 260px; padding: 12px 16px; border-radius: 999px; background: #fff; border: 3px solid var(--ink); box-shadow: 0 5px 0 #D6CBF5; font-size: 17px; font-weight: 600; }
+.search svg { width: 22px; height: 22px; flex: 0 0 auto; }
+.search span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 
-/* The games: toy cards on a shelf */
-.group { margin-top: 44px; }
-.group-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-.tag { display: inline-block; padding: 3px 12px; border-radius: 999px; font: 600 14px/1.6 'Fredoka', system-ui, sans-serif; letter-spacing: .3px; border: 2px solid var(--ink); }
-.tag.free { background: #DDF6E8; color: #135F3A; }
-.tag.pro { background: #FFF0C7; color: #6B4A00; }
-.group-head p { color: var(--ink-soft); }
-.games { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }
-.game { background: var(--card); border-radius: var(--radius); box-shadow: var(--toy); overflow: hidden; }
-.game img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--wall-2); }
+/* The games: toy cards on wooden shelves */
+.shelf-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 16px; margin-top: 64px; }
+.shelf-head h3 { font-size: 30px; }
+.sticker { display: inline-block; padding: 5px 16px 6px; border-radius: 999px; font: 600 17px/1.2 'Fredoka', system-ui, sans-serif; border: 3px solid var(--ink); color: var(--ink); transform: rotate(-3deg); }
+.sticker.free { background: #9BEBC1; } .sticker.pro { background: var(--sun); }
+.shelf-head p { color: #E4ECFF; }
+.shelf { list-style: none; margin: 26px 0 0; padding: 0 18px; display: grid; gap: 26px; position: relative; }
+.shelf::after { /* the plank the row stands on */
+  content: ''; position: absolute; left: 0; right: 0; bottom: -22px; height: 22px; border-radius: 10px;
+  background: linear-gradient(#E9B477 0 55%, #C98B4E 55%); box-shadow: 0 0 0 3px #0F2C73, 0 12px 0 rgba(0, 0, 0, .16); }
+.shelf.free { grid-template-columns: repeat(3, 1fr); }
+.shelf.pro { grid-template-columns: repeat(4, 1fr); row-gap: 60px; }
+.shelf.pro::before { /* the middle plank between the two Pro rows */
+  content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 30px); height: 22px; border-radius: 10px;
+  background: linear-gradient(#E9B477 0 55%, #C98B4E 55%); box-shadow: 0 0 0 3px #0F2C73, 0 12px 0 rgba(0, 0, 0, .16); }
+.game { background: #fff; color: var(--ink); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 0 #C8D4F2, 0 18px 30px rgba(0, 10, 60, .3); position: relative; z-index: 1; }
+.game > svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
 .game div { padding: 14px 18px 18px; }
-.game h3 { font-size: 19px; }
-.game p { margin-top: 4px; font-size: 15.5px; color: var(--ink-soft); line-height: 1.5; }
-.pro-extra { margin-top: 22px; padding: 18px 22px; border-radius: var(--radius); background: #FFF0C7; max-width: 760px; }
+.game h4 { margin: 0; font: 600 20px/1.2 'Fredoka', system-ui, sans-serif; }
+.game p { margin-top: 5px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
+.shelf.free .game h4 { font-size: 23px; }
+.filter { margin: 60px auto 0; display: flex; gap: 18px; align-items: flex-start; max-width: 780px; padding: 22px 26px; border-radius: 26px; background: #183F98; color: #fff; }
+.filter svg { flex: 0 0 auto; width: 46px; height: 46px; }
 
-/* Parents stay in control */
-.control { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 40px; }
-.ctl { background: var(--card); border-radius: var(--radius); box-shadow: var(--toy); padding: 18px; display: flex; flex-direction: column; }
-.ctl .shot { position: relative; border-radius: 16px; overflow: hidden; background: #F4F6FA; height: 300px; display: flex; align-items: flex-start; justify-content: center; }
-.ctl .shot:not(.card)::after { /* the tall screens fade out into the card, never cut mid-row */
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); }
-.ctl .shot img { width: 100%; }
-.ctl .shot.card { height: auto; padding: 40px 10px; background: var(--ink); } /* the notification at its own width, readable */
-.ctl .shot.card img { border-radius: 14px; }
-.ctl h3 { margin-top: 16px; } .ctl p { margin-top: 6px; color: var(--ink-soft); }
+/* Parents stay in control: three phones standing on one plank, each zoomed on its control */
+.controls { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; position: relative; padding-bottom: 6px; }
+.controls::before { content: ''; position: absolute; left: -8px; right: -8px; top: 426px; height: 22px; border-radius: 10px; background: linear-gradient(#E9B477 0 55%, #C98B4E 55%); box-shadow: 0 0 0 3px var(--ink), 0 12px 0 rgba(60, 30, 10, .12); }
+.control { text-align: center; }
+.device { position: relative; z-index: 1; width: 250px; height: 420px; margin: 0 auto; padding: 10px; border-radius: 38px; background: var(--ink); box-shadow: 0 30px 50px -10px rgba(60, 30, 10, .3); }
+.device { overflow: hidden; }
+.device.note { display: flex; flex-direction: column; align-items: stretch; padding: 10px; }
+.device.note .screen { flex: 1; border-radius: 29px; background: linear-gradient(#8FD3FF, #CDEEFF); padding: 14px 6px; }
+.device.note .clock { font: 600 56px/1 'Fredoka', system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #fff; text-align: center; margin: 22px 0 22px; text-shadow: 0 2px 0 rgba(43, 58, 85, .2); }
+/* the app's screens, drawn in HTML with its own strings (dashboard_*, tab_chosen_games) */
+.app { height: 100%; border-radius: 29px; background: #F3EEFA; padding: 16px 8px; text-align: start; }
+.app-top { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 16px; }
+.app-top b { font: 600 20px/1 'Fredoka', system-ui, sans-serif; }
+.app-card { background: #fff; border-radius: 18px; padding: 12px 10px; box-shadow: 0 4px 12px rgba(60, 40, 100, .1); }
+.app-h { font-size: 14px; font-weight: 700; margin-bottom: 6px; white-space: nowrap; }
+.app-line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.app-line .app-h, .app-line .app-sub { margin: 0; flex: 1; min-width: 0; } .app-line + .app-slider { margin-top: 14px; }
+.app-line .app-val { flex: 0 0 auto; white-space: nowrap; margin-inline-start: auto; }
+.app-line .app-sub, .app-line .app-h { font-size: 13px; font-weight: 600; white-space: nowrap; line-height: 1.4; } /* one size for both labels */
+.app-row { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid #EEE8F5; font-size: 13.5px; white-space: nowrap; }
+.app-row > span:not(.sw) { flex: 1; overflow: hidden; text-overflow: ellipsis; } .app-row .dot { flex: 0 0 auto; width: 18px; height: 18px; border-radius: 6px; border: 2px solid var(--ink); }
+.sw { position: relative; width: 34px; height: 20px; border-radius: 10px; background: #C9C2D6; flex: 0 0 auto; }
+.sw i { position: absolute; top: 3px; inset-inline-start: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
+.sw.on { background: #19A99B; } .sw.on i { inset-inline-start: 17px; }
+.app-card + .app-card { margin-top: 12px; }
+.app-radio { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 15px; }
+.app-radio i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #8A84A0; flex: 0 0 auto; }
+.app-radio.on i { border-color: #6B3FD9; box-shadow: inset 0 0 0 4px #fff; background: #6B3FD9; }
+.app-sub { margin-top: 8px; font-size: 14px; font-weight: 600; }
+.app-slider { position: relative; height: 6px; margin: 16px 4px 8px; border-radius: 3px; background: linear-gradient(90deg, #6B3FD9 0 32%, #DED6EE 32%); }
+html.he .app-slider { background: linear-gradient(270deg, #6B3FD9 0 32%, #DED6EE 32%); }
+.app-slider i { position: absolute; top: -7px; inset-inline-start: calc(32% - 10px); width: 20px; height: 20px; border-radius: 50%; background: #6B3FD9; box-shadow: 0 2px 4px rgba(0, 0, 0, .2); }
+.app-val { font-size: 14px; color: #5A6578; text-align: end; }
+.app-slider.r { background: linear-gradient(90deg, #6B3FD9 0 40%, #DED6EE 40%); } html.he .app-slider.r { background: linear-gradient(270deg, #6B3FD9 0 40%, #DED6EE 40%); }
+.app-slider.r i { inset-inline-start: calc(40% - 10px); }
+.notif { background: #fff; border-radius: 20px; padding: 14px 16px 12px; box-shadow: 0 10px 20px rgba(30, 60, 100, .22); text-align: start; }
+.notif .nh { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5A6578; }
+.notif .nh img { width: 20px; height: 20px; border-radius: 50%; }
+.notif .nt { margin-top: 8px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.notif .na { margin-top: 10px; font-size: 15px; font-weight: 600; color: #1F5FD6; }
+.control h3 { margin-top: 44px; font-size: clamp(26px, 2.6vw, 32px); }
+.control p { margin: 10px auto 0; font-size: 17.5px; max-width: 22em; color: var(--ink-2); text-wrap: pretty; }
 
-/* Your data */
-.data { background: var(--card); border-radius: var(--radius); box-shadow: var(--toy); padding: 32px clamp(22px, 4vw, 44px); margin-top: 36px; max-width: 860px; }
-.data ul { margin: 0; padding-inline-start: 22px; } .data li { margin: 10px 0; }
-.data .more { margin-top: 18px; font-weight: 600; }
+/* Your data: three promises up front, the fine print one tap away */
+.data-grid { display: grid; grid-template-columns: 220px 1fr; gap: 56px; align-items: start; margin-top: 44px; }
+.data-grid > svg { width: 100%; max-width: 200px; position: sticky; top: 40px; }
+.promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.promises li { padding: 22px 22px 24px; border-radius: 24px; background: #fff; box-shadow: 0 6px 0 #B9E4CC; }
+.promises svg { width: 44px; height: 44px; }
+.promises h3 { margin-top: 12px; font-size: 24px; }
+.promises p { margin-top: 6px; font-size: 16px; color: var(--ink-2); }
+.fine { margin-top: 22px; border-radius: 20px; background: rgba(255, 255, 255, .6); padding: 4px 22px; }
+.fine summary { cursor: pointer; padding: 14px 0; font: 600 19px/1.3 'Fredoka', system-ui, sans-serif; list-style: none; display: flex; align-items: center; gap: 10px; }
+.fine summary::-webkit-details-marker { display: none; }
+.fine summary::after { content: ''; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform 200ms var(--ease-out); }
+.fine[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.fine summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
+.fine ul { margin: 0 0 18px; padding-inline-start: 22px; } .fine li { margin: 8px 0; font-size: 16px; }
+.policy { display: inline-block; margin-top: 20px; font: 600 19px/1.3 'Fredoka', system-ui, sans-serif; }
 
-/* The last call, on the floor again */
-.end { text-align: center; padding: 72px 0 96px; background: linear-gradient(var(--floor-lip), var(--floor-lip)) top / 100% 7px no-repeat, var(--floor); }
-.end h2 { max-width: 18em; margin: 0 auto; }
-.end p { margin-top: 12px; }
-.end .badge { margin-inline-start: 0; }
-footer { background: var(--ink); color: #E9EDF5; padding: 36px 0 44px; font-size: 15.5px; }
+/* Questions parents ask (filled by the site build): rows that open in place, the same chevron as the fine print */
+.s-faq { background: #FFFBF3; z-index: 10; }
+.faq { margin-top: 36px; max-width: 820px; display: grid; gap: 12px; }
+.faq details { background: #fff; border-radius: 20px; box-shadow: 0 5px 0 #EBDCC4; padding: 0 22px; }
+.faq summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; font: 600 19px/1.3 'Fredoka', system-ui, sans-serif; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; flex: 0 0 auto; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform 200ms var(--ease-out); }
+.faq details[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.faq summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
+.faq details p { padding: 0 0 18px; color: var(--ink-2); max-width: 40em; }
+
+/* The last call */
+.end { display: grid; grid-template-columns: minmax(0, 520px) 380px; justify-content: center; align-items: center; gap: 40px; }
+.end h2 { font-size: clamp(40px, 5.2vw, 72px); }
+.end-copy { padding-bottom: 96px; }
+.end-copy p { margin-top: 14px; font-size: 19px; }
+.end-copy .badge { margin-top: 18px; }
+.end-offer { margin-top: 0; }
+.end-copy .badge + .end-offer { margin-top: -10px; } /* the badge art's own clear space already sits under it */
+.end .mon { width: 380px; margin: 0 auto -6px; transform-origin: 50% 100%; transform: scaleX(-1); } /* the hero's pose, facing the copy */
+html.he .end .mon { transform: none; }
+footer { background: var(--ink); color: #DCE3F0; padding: 40px 0 46px; font-size: 16px; position: relative; z-index: 12; }
 footer a { color: #fff; }
-footer .cols { display: flex; flex-wrap: wrap; gap: 14px 40px; justify-content: space-between; }
-footer .legal { margin-top: 20px; color: #B9C2D3; font-size: 13.5px; }
+footer .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; }
+footer .legal { margin-top: 18px; font-size: 14px; color: #B3BDD0; }
 
-@media (max-width: 600px) { /* two games a row on a phone */
-  .games { grid-template-columns: 1fr 1fr; gap: 14px; }
-  .game div { padding: 10px 12px 14px; } .game h3 { font-size: 16px; } .game p { font-size: 14px; }
-  .free3 .game:nth-child(3) { grid-column: 1 / -1; display: flex; align-items: center; } /* never alone in its row: full width, art beside the text */
-  .free3 .game:nth-child(3) img { width: 46%; flex: 0 0 46%; }
-}
-.nw { white-space: nowrap; } /* a Hebrew prefix stays on the line of its word (ב-YouTube) */
-@media (max-width: 880px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 0; }
-  .hero-copy { padding: 18px 0 8px; text-align: center; }
-  .hero-copy .lede { margin-left: auto; margin-right: auto; }
-  .badge { margin-inline-start: 0; }
-  .steps, .control { grid-template-columns: 1fr; }
-  .ctl .shot { height: 260px; }
-  section { padding: 60px 0; }
-}
+/* ---------- Motion (Emil Kowalski's rules: strong custom curves, ease-out for entrances, ease-in-out for on-screen
+   movement, linear for progress; one entrance per container; non-uniform stagger; reduced motion keeps the meaning in
+   opacity and drops the movement) ---------- */
+.badge img, .brand img { transition: transform 160ms var(--ease-out); }
+.badge:active img, .brand:active img { transform: scale(.97); } /* press feedback on the two things you tap */
+@media (hover: hover) and (pointer: fine) { .badge:hover img { transform: translateY(-2px); } .badge:active img { transform: scale(.97); } }
+
 @media (prefers-reduced-motion: no-preference) {
-  .monster { animation: breathe 2.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
-  @keyframes breathe { to { transform: scale(.985, 1.03); } }
+  /* The hero, once per visit. Lead: the headline. Support: the lede and the call, one beat later. The scene (the monster
+     and the phone, one object) lands with them; the balloons and blocks are decoration and only fade. */
+  .hero-copy h1 { animation: rise 640ms var(--ease-out) both; }
+  .hero-copy .lede, .hero-copy .cta { animation: rise-s 560ms var(--ease-out) 110ms both; }
+  .scene { animation: fade 520ms ease 160ms both; } /* one opacity for the whole scene: nothing shows through the phone, the shadows come with their owners */
+  .monster { animation: land 680ms var(--ease-out) 160ms both, breathe 2.8s ease-in-out 900ms infinite alternate; }
+  .phone { animation: land-tilt 680ms var(--ease-out) 200ms both; }
+  .blocks { animation: fade 900ms ease 360ms both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes rise-s { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes land { from { transform: translateY(28px) scale(.97); } }
+  @keyframes land-tilt { from { transform: translateY(28px) rotate(var(--tilt)) scale(.97); } to { transform: rotate(var(--tilt)); } }
+  @keyframes fade { from { opacity: 0; } }
+
+  /* The loop that explains the product: the video plays, the game slides up over it, the video goes on. */
+  .phone .shot { animation: game 7s var(--ease-in-out) infinite; }
+  @keyframes game { 0%, 26% { transform: translateY(102%); } 34%, 76% { transform: none; } 84%, 100% { transform: translateY(102%); } }
+  .phone .prog { transform-origin: 34px 0; animation: prog 7s linear infinite; }
+  @keyframes prog { 0% { transform: scaleX(.08); opacity: 0; } 4% { opacity: 1; } 28% { transform: scaleX(.36); } 82% { transform: scaleX(.36); } 96% { opacity: 1; } 100% { transform: scaleX(.5); opacity: 0; } }
+  .phone .thumb { animation: thumb 7s linear infinite; }
+  @keyframes thumb { 0% { transform: translateX(38px); opacity: 0; } 4% { opacity: 1; } 28% { transform: translateX(170px); } 82% { transform: translateX(170px); } 96% { opacity: 1; } 100% { transform: translateX(236px); opacity: 0; } }
+  .phone .pause { opacity: 0; animation: pause 7s ease infinite; }
+  @keyframes pause { 0%, 22% { opacity: 0; } 26%, 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
+
+  /* Ambient life, slow and few: the balloons drift (after their fade), the monsters breathe. */
+  .balloon { animation: float 7s ease-in-out infinite alternate; }
+  .balloon.b2 { animation-duration: 8.5s; animation-delay: -3s; } .balloon.b3 { animation-duration: 6.2s; animation-delay: -1.5s; }
+  @keyframes float { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-22px) rotate(3deg); } }
+  .end .mon { animation: breathe-m 2.8s ease-in-out infinite alternate; } html.he .end .mon { animation-name: breathe; }
+  @keyframes breathe { to { transform: scale(.98, 1.035); } }
+  @keyframes breathe-m { from { transform: scaleX(-1); } to { transform: scale(-.98, 1.035); } }
+
+  /* A row lands once, when it comes into view: the cards rise into place with gaps that shrink (a wave, not a metronome). */
+  .io .reveal > * { opacity: 0; transform: translateY(24px); transition: opacity 420ms ease, transform 560ms var(--ease-out); }
+  .io .reveal.in > * { opacity: 1; transform: none; }
+  .reveal.in > :nth-child(2) { transition-delay: 70ms; } .reveal.in > :nth-child(3) { transition-delay: 125ms; } .reveal.in > :nth-child(4) { transition-delay: 170ms; }
+  .reveal.in > :nth-child(5) { transition-delay: 205ms; } .reveal.in > :nth-child(6) { transition-delay: 235ms; } .reveal.in > :nth-child(7) { transition-delay: 260ms; } .reveal.in > :nth-child(8) { transition-delay: 280ms; }
+}
+@media (prefers-reduced-motion: reduce) { /* fewer and gentler, not none: the rows and the loop keep their meaning in opacity */
+  .io .reveal > * { opacity: 0; transition: opacity 240ms ease; } .io .reveal.in > * { opacity: 1; }
+  .phone .shot { animation: gamefade 7s ease infinite; }
+  @keyframes gamefade { 0%, 28% { opacity: 0; } 36%, 76% { opacity: 1; } 84%, 100% { opacity: 0; } }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (min-width: 1100px) { .hero-copy .cta { flex-wrap: nowrap; } }
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; min-height: 0; }
+  .hero-copy { padding: 30px 0 6px; text-align: center; }
+  .hero-copy .lede { margin-inline: auto; }
+  .hero-copy .cta { justify-content: center; }
+  .scene { height: 540px; max-width: 560px; margin: 0 auto; width: 100%; }
+  .phone { width: 214px; bottom: 132px; } .monster { width: 280px; bottom: 116px; inset-inline-start: 2%; }
+  .shadow.s-mon { bottom: 110px; width: 190px; inset-inline-start: 10%; } .shadow.s-phone { bottom: 124px; width: 180px; }
+  .balloon.b1 { bottom: 380px; inset-inline-start: 4%; } .balloon.b2 { bottom: 418px; inset-inline-start: 17%; } .balloon.b3 { bottom: 364px; inset-inline-start: 28%; }
+  .steps { grid-template-columns: 1fr; gap: 30px; } .steps::before { display: none; }
+  .flow { grid-template-columns: 1fr; gap: 22px; }
+  .shelf.pro { grid-template-columns: repeat(2, 1fr); } .shelf.pro::before { display: none; }
+  .controls { grid-template-columns: 1fr; gap: 56px; } .controls::before { display: none; }
+  .control h3 { margin-top: 26px; }
+  .data-grid { grid-template-columns: 1fr; gap: 26px; } .data-grid > svg { max-width: 150px; margin: 0 auto; display: block; position: static; }
+  .promises { grid-template-columns: 1fr; }
+  .end { grid-template-columns: 1fr; text-align: center; } .end-copy { padding-bottom: 10px; } .end .mon { width: 230px; }
+  .block-s { padding: 84px 0 96px; border-radius: 40px 40px 0 0; margin-top: -40px; }
+  .block-s.s-sun { padding-bottom: 0; }
+}
+@media (max-width: 380px) {
+  .search { font-size: 15px; padding: 11px 12px; }
+  .phone { width: 136px; padding: 8px; border-radius: 28px; inset-inline-end: -3%; } .monster { width: 156px; inset-inline-start: -10%; } .shadow.s-mon { width: 120px; }
+  .hero .blocks { transform: scale(.6); }
+}
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .wrap { padding-inline: 20px; }
+  .badge { margin-inline-start: -14px; } .badge img { height: 76px; }
+  .hero-copy .cta { gap: 0 10px; }
+  .pill-long { display: none; } .pill-short { display: inline; } .free-pill { font-size: 15px; }
+  .hero-copy .lede { font-size: 16px; margin-top: 16px; }
+  .scene { height: 400px; margin-top: 30px; }
+  .phone { width: 160px; padding: 9px; border-radius: 32px; bottom: 112px; inset-inline-end: 2%; } .phone .screen, .phone .shot { border-radius: 24px; }
+  .monster { width: 206px; bottom: 98px; inset-inline-start: 0; }
+  .shadow.s-mon { bottom: 94px; width: 150px; inset-inline-start: 6%; } .shadow.s-phone { bottom: 106px; width: 140px; }
+  .balloon.b1 { width: 50px; bottom: 268px; inset-inline-start: 3%; } .balloon.b2 { width: 44px; bottom: 296px; inset-inline-start: 16%; } .balloon.b3 { width: 40px; bottom: 260px; inset-inline-start: 28%; }
+  .floor { height: 132px; } .blocks { bottom: 70px; transform: scale(.7); transform-origin: 0 100%; } html.he .blocks { transform-origin: 100% 100%; }
+  .steps { gap: 22px; }
+  .step { display: grid; grid-template-columns: 70px 1fr; gap: 0 16px; text-align: start; align-items: start; }
+  .step .n { grid-row: span 2; width: 64px; height: 64px; font-size: 32px; border-radius: 20px; margin: 0; }
+  .step h3 { font-size: 21px; margin-top: 4px; } .step p { margin: 4px 0 0; }
+  .a11y { margin-top: 34px; text-align: start; }
+  .shelf { padding: 0 6px; gap: 16px; } .shelf::after { display: none; } .shelf.free { grid-template-columns: 1fr 1fr; }
+  .shelf.free .game:nth-child(3) { grid-column: 1 / -1; display: grid; grid-template-columns: 46% 1fr; align-items: center; }
+  .shelf.pro { row-gap: 16px; }
+  .game div { padding: 10px 12px 14px; } .game h4, .shelf.free .game h4 { font-size: 17px; } .game p { font-size: 14px; }
+  .device { width: 250px; height: 400px; }
+  .controls { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 0 20px 18px; -webkit-overflow-scrolling: touch; }
+  .control { flex: 0 0 80%; scroll-snap-align: center; }
+  .device.note { width: 100%; max-width: 300px; }
+  .promises li { display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; align-items: start; padding: 16px 18px; }
+  .promises svg { grid-row: span 2; } .promises h3 { margin-top: 0; font-size: 21px; } .promises p { margin-top: 2px; }
+  .data-grid > svg { max-width: 96px; }
 }
 </style>
-</head>
+<link rel="canonical" href="https://mishanius.github.io/PlayAndThen/"><link rel="alternate" hreflang="en" href="https://mishanius.github.io/PlayAndThen/"><link rel="alternate" hreflang="he" href="https://mishanius.github.io/PlayAndThen/he/"><link rel="alternate" hreflang="x-default" href="https://mishanius.github.io/PlayAndThen/"><link rel="preload" href="landing/fredoka-600.woff2" as="font" type="font/woff2" crossorigin><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "MobileApplication", "name": "PlayAndThen", "operatingSystem": "Android", "applicationCategory": "EducationalApplication", "inLanguage": "en", "url": "https://mishanius.github.io/PlayAndThen/", "installUrl": "https://play.google.com/store/apps/details?id=com.ptitsyn.playandthen", "typicalAgeRange": "3-7", "image": "https://mishanius.github.io/PlayAndThen/landing/og.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Anna", "email": "mailto:mishaannatech@gmail.com"}, "description": "Short learning games for children 3 to 7 during YouTube or YouTube Kids, some based on speech therapy games. Parental controls and a language filter."}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What age is PlayAndThen for?", "acceptedAnswer": {"@type": "Answer", "text": "Children aged 3 to 7."}}, {"@type": "Question", "name": "Does it work with YouTube Kids?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It works with YouTube and YouTube Kids on Android phones and tablets."}}, {"@type": "Question", "name": "Is there an iPhone version?", "acceptedAnswer": {"@type": "Answer", "text": "No. PlayAndThen is for Android only."}}, {"@type": "Question", "name": "Can my child turn it off?", "acceptedAnswer": {"@type": "Answer", "text": "Turning it off from the notification asks a parent question first, and every setting is behind a parent lock."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Balloons, Choose Color and Follow Instructions are free. Pro adds every game in the library and the language filter. It is a subscription through Google Play, which shows the price before you subscribe."}}, {"@type": "Question", "name": "Is it speech therapy?", "acceptedAnswer": {"@type": "Answer", "text": "No. Some of our games are based on games speech therapists use, such as following instructions and position words. We are not professionals, and the app does not replace a speech therapist."}}, {"@type": "Question", "name": "What does the app send?", "acceptedAnswer": {"@type": "Answer", "text": "No account and no ads. Video titles and what is on the screen stay on the phone. From the first launch the app sends crash reports, loads its settings and checks the subscription. Game events are sent only after you agree in the app. The privacy policy has the details."}}, {"@type": "Question", "name": "Can my child watch videos in two languages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with Pro. In the language filter you can allow more than one language, such as Hebrew and English. A video in any other language is skipped."}}]}]</script><script>
+  /* A Hebrew browser, or ?lang=he, gets the Hebrew page; ?lang=en stays here. Crawlers get this English page. */
+  (function () { var q = /[?&]lang=(he|en)\b/.exec(location.search), n = navigator.languages || [navigator.language || ''];
+    if (q ? q[1] === 'he' : /^(he|iw)\b/i.test(n[0] || '')) location.replace('he/' + location.hash); })();
+</script></head>
 <body>
-<header class="wrap top">
-  <a class="brand" href="./"><img src="landing/icon-180.png" alt="" width="40" height="40">PlayAndThen</a>
+
+<header class="hero">
+  <div class="wrap top">
+    <a class="brand" href="#"><img src="landing/icon-180.png" alt="" width="44" height="44">PlayAndThen</a>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 data-t="h1">A short learning game in the middle of screen time</h1>
+      <p class="lede" data-t="ledes">While your child watches YouTube or YouTube Kids, PlayAndThen shows a learning game for about a minute, at the pace you set. Then the video continues.</p>
+      <div class="cta">
+        <a class="badge play" href="https://play.google.com/store/apps/details?id=com.ptitsyn.playandthen&amp;hl=en">
+          <img  src="landing/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250">
+          
+        </a>
+        <span class="free-pill"><i></i><span class="pill-long" data-t="pill">For ages 3 to 7. Start free with 3 games.</span><span class="pill-short" data-t="pills">Ages 3 to 7, 3 free games</span></span>
+      </div>
+    </div>
+  <div class="blocks" aria-hidden="true"><span class="block k1">1</span><span class="block k2">2</span><span class="block k3">3</span><span class="block k4" data-t="blk">A</span></div>
+    <div class="scene" aria-hidden="true">
+      <i class="shadow s-mon"></i><i class="shadow s-phone"></i>
+      <svg class="balloon b1" viewBox="0 0 48 96"><path d="M24 47 q-6 9 0 18 t1 30" fill="none" stroke="#2B3A55" stroke-width="1.6" stroke-linecap="round"></path><ellipse cx="24" cy="24" rx="18" ry="22" fill="#FF5A5F" stroke="#2B3A55" stroke-width="2.2"></ellipse><ellipse cx="17" cy="15" rx="5" ry="7" fill="#fff" fill-opacity=".4"></ellipse><path d="M20 49 L24 44 L28 49 Z" fill="#FF5A5F" stroke="#2B3A55" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+      <svg class="balloon b2" viewBox="0 0 48 96"><path d="M24 47 q-6 9 0 18 t1 30" fill="none" stroke="#2B3A55" stroke-width="1.6" stroke-linecap="round"></path><ellipse cx="24" cy="24" rx="18" ry="22" fill="#FFB400" stroke="#2B3A55" stroke-width="2.2"></ellipse><ellipse cx="17" cy="15" rx="5" ry="7" fill="#fff" fill-opacity=".4"></ellipse><path d="M20 49 L24 44 L28 49 Z" fill="#FFB400" stroke="#2B3A55" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+      <svg class="balloon b3" viewBox="0 0 48 96"><path d="M24 47 q-6 9 0 18 t1 30" fill="none" stroke="#2B3A55" stroke-width="1.6" stroke-linecap="round"></path><ellipse cx="24" cy="24" rx="18" ry="22" fill="#8338EC" stroke="#2B3A55" stroke-width="2.2"></ellipse><ellipse cx="17" cy="15" rx="5" ry="7" fill="#fff" fill-opacity=".4"></ellipse><path d="M20 49 L24 44 L28 49 Z" fill="#8338EC" stroke="#2B3A55" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+      <div class="phone"><div class="screen">
+        <svg class="video" viewBox="0 0 540 830" aria-hidden="true">
+          <defs><linearGradient id="vs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EC3FF"></stop><stop offset="1" stop-color="#D6F1FF"></stop></linearGradient></defs>
+          <rect width="540" height="830" fill="url(#vs)"></rect>
+          <circle cx="410" cy="150" r="62" fill="#FFD23F" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></circle>
+          <path d="M70 230 a30 30 0 0 1 4 -58 a42 42 0 0 1 76 -18 a36 36 0 0 1 64 22 a28 28 0 0 1 -6 54 z" fill="#fff" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></path>
+          <path d="M-20 560 Q120 470 280 540 T560 500 V860 H-20 Z" fill="#8FD86E" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></path>
+          <path d="M-20 650 Q150 590 320 650 T560 630 V860 H-20 Z" fill="#62BF55" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></path>
+          <g transform="translate(400 560)"><rect x="-12" y="-10" width="24" height="90" rx="8" fill="#B97A40" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></rect><circle cx="0" cy="-60" r="64" fill="#3FAE57" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="-26" cy="-80" r="12" fill="#fff" fill-opacity=".35"></circle></g>
+          <g transform="translate(200 600)">
+            <path d="M-34 -118 q-14 -70 6 -84 q16 6 16 80 M34 -118 q14 -70 -6 -84 q-16 6 -16 80" fill="#fff" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></path>
+            <path d="M-24 -170 q-4 -30 4 -36 q8 6 6 34 M24 -170 q4 -30 -4 -36 q-8 6 -6 34" fill="#FF9EC2"></path>
+            <ellipse cx="0" cy="10" rx="70" ry="74" fill="#fff" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></ellipse>
+            <circle cx="0" cy="-96" r="56" fill="#fff" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></circle>
+            <circle cx="-20" cy="-102" r="8" fill="#2B3A55"></circle><circle cx="20" cy="-102" r="8" fill="#2B3A55"></circle>
+            <path d="M-12 -78 q12 12 24 0" fill="none" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></path><ellipse cx="-34" cy="-80" rx="10" ry="6" fill="#FF9EC2" fill-opacity=".7"></ellipse><ellipse cx="34" cy="-80" rx="10" ry="6" fill="#FF9EC2" fill-opacity=".7"></ellipse>
+            <ellipse cx="-38" cy="80" rx="26" ry="14" fill="#fff" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></ellipse><ellipse cx="38" cy="80" rx="26" ry="14" fill="#fff" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"></ellipse>
+          </g>
+          <rect x="0" y="730" width="540" height="100" fill="#000" fill-opacity=".28"></rect>
+          <rect x="34" y="774" width="472" height="8" rx="4" fill="#fff" fill-opacity=".45"></rect>
+          <g class="prog"><rect x="34" y="774" width="472" height="8" rx="4" fill="#fff"></rect></g>
+          <circle class="thumb" cx="34" cy="778" r="12" fill="#FFD23F" stroke="#fff" stroke-width="4"></circle>
+          <g class="pause"><circle cx="270" cy="415" r="54" fill="#000" fill-opacity=".35"></circle><rect x="250" y="390" width="14" height="50" rx="4" fill="#fff"></rect><rect x="276" y="390" width="14" height="50" rx="4" fill="#fff"></rect></g>
+        </svg>
+        <i class="shot" style="background-image:url(landing/game-en.webp)"></i>
+        
+      </div></div>
+
+      <i class="monster"></i>
+    </div>
+  </div>
+  <div class="floor" aria-hidden="true"></div>
+
 </header>
 
 <main>
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1 data-t="h1">Screen time that turns into learning time</h1>
-        <p class="lede" data-t="lede">While your child watches YouTube or YouTube Kids, a short learning game appears at the pace you set. Your child plays for about a minute, and then the video continues.</p>
-        <p class="note" data-t="note">For children aged 3 to 7, on Android. Start free with 3 games.</p>
-        <a class="badge play" href="https://play.google.com/store/apps/details?id=com.ptitsyn.playandthen&amp;hl=en">
-          <img class="en-only" src="landing/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250">
-          <img class="he-only" src="landing/google-play-badge-iw.png" alt="כעת ב-Google Play" width="646" height="250" loading="lazy">
-        </a>
-      </div>
-      <div class="scene">
-        <div class="phone">
-          <img class="en-only" src="landing/game-en.webp" width="540" height="830" alt="The Balloons game on a phone: the right number card is found, with confetti and a cheering monster">
-          <img class="he-only" src="landing/game-he.webp" width="540" height="830" alt="משחק הבלונים בטלפון: נמצא הכרטיס עם המספר הנכון, עם קונפטי ומפלצת שמריעה" loading="lazy">
-        </div>
-        <img class="monster" src="landing/monster.webp" width="520" height="524" alt="">
-      </div>
-    </div>
-  </div>
-
-  <section id="how">
+  <section class="block-s s-cream" id="how">
     <div class="wrap">
-      <h2 data-t="how">How it works</h2>
-      <ol class="steps">
-        <li class="step"><span class="step-n">1</span><h3 data-t="s1">Set it up once</h3><p data-t="s1p">PlayAndThen uses Android's Accessibility Service to know that a video is playing. You turn it on after a full explanation in the app, and you can turn it off at any time.</p></li>
-        <li class="step"><span class="step-n">2</span><h3 data-t="s2">Your child watches</h3><p data-t="s2p">Works with YouTube and YouTube Kids. Choose how often a game appears: every few minutes, or on every new video.</p></li>
-        <li class="step"><span class="step-n">3</span><h3 data-t="s3">A game, then the video</h3><p data-t="s3p">A short learning game appears on top of the video. Your child plays for about a minute, and then the video continues.</p></li>
+      <h2 data-t="how">How it fits into screen time</h2>
+      <ol class="steps reveal">
+        <li class="step"><div class="n">1</div><h3 data-t="s1">Your child watches</h3><p data-t="s1p">YouTube or YouTube Kids, as usual. PlayAndThen works with both.</p></li>
+        <li class="step"><div class="n">2</div><h3 data-t="s2">A game pops up</h3><p data-t="s2p">Every few minutes, or after each video. You choose.</p></li>
+        <li class="step"><div class="n">3</div><h3 data-t="s3">Then the video continues</h3><p data-t="s3p">Your child plays for about a minute, and then the video picks up where it was.</p></li>
+      </ol>
+      <p class="a11y" data-t="a11y">PlayAndThen uses Android's Accessibility Service to know that a video is playing. You turn it on after a full explanation in the app, and you can turn it off at any time.</p>
+    </div>
+  </section>
+
+  <section class="block-s s-lang" id="languages">
+    <div class="wrap">
+      <div class="lang-head"><h2 data-t="lh">Videos only in the languages you choose</h2><span class="sticker pro">Pro</span></div>
+      <p class="lead" data-t="lp">You choose which languages your child may watch. You can allow more than one, such as Hebrew and English, which suits bilingual families. A video in another language is skipped. After a few skips in a row, the app can open a search you set in advance, for example cartoons in English. The title's language is checked on the phone; Google receives only the detected language, never the title.</p>
+      <ol class="flow reveal">
+        <li class="panel"><p class="panel-t" data-t="l1">Choose the languages</p>
+          <div class="ui"><span class="chip on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span data-t="lhe">Hebrew</span></span><span class="chip on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span data-t="len">English</span></span><span class="chip"><span data-t="lru">Russian</span></span></div></li>
+        <li class="panel"><p class="panel-t" data-t="l2">Other languages are skipped</p>
+          <div class="ui"><div class="vid"><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#8FD3FF"></rect><path d="M0 70 Q40 52 84 64 T160 58 V90 H0 Z" fill="#7BCF6B"></path><circle cx="124" cy="26" r="12" fill="#FFD23F"></circle></svg>
+            <span class="tag" data-t="les">Spanish</span><span class="skip" data-t="lsk">Skipped</span></div></div></li>
+        <li class="panel"><p class="panel-t" data-t="l3">Then your search opens</p>
+          <div class="ui"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#2B3A55" stroke-width="2.6"></circle><path d="M15.5 15.5l5 5" stroke="#2B3A55" stroke-width="2.6" stroke-linecap="round"></path></svg><span data-t="lq">cartoons in English</span></div></div></li>
       </ol>
     </div>
   </section>
 
-  <section id="games">
+  <section class="block-s s-ready" id="school">
     <div class="wrap">
-      <h2 data-t="games">11 learning games</h2>
-      <p class="kicker" data-t="gamesp">Numbers, colors, words and letters. Eight play in English and three in Hebrew. A friendly monster reads each question aloud. Every right answer gets a celebration; after a miss, the game shows the right answer and moves on to a new question.</p>
+      <h2 data-t="srh">Getting ready for kindergarten and first grade</h2>
+      <p class="lead" data-t="srp">The games practise skills children work on before school.</p>
+      <ul class="skills">
+        <li data-t="sk1">Counting</li><li data-t="sk2">Numbers in order</li><li data-t="sk3">Colors</li><li data-t="sk4">New words with pictures</li>
+        <li data-t="sk5">Listening and following an instruction</li><li data-t="sk6">Memory</li>
+      </ul>
+      <p class="st-note" data-t="srst">Some of our games are based on games speech therapists use, such as following instructions and position words. We are not professionals, and the app does not replace a speech therapist.</p>
+    </div>
+  </section>
 
-      <div class="group">
-        <div class="group-head"><span class="tag free" data-t="free">Free</span><p data-t="freep">3 games that take turns</p></div>
-        <ul class="games free3">
-          <li class="game"><img src="landing/game-balloons.webp" width="400" height="292" alt="" loading="lazy"><div><h3 data-t="g1">Balloons</h3><p data-t="g1p">Count the balloons and find the card with the number you hear</p></div></li>
-          <li class="game"><img src="landing/game-choose-color.webp" width="400" height="292" alt="" loading="lazy"><div><h3 data-t="g2">Choose Color</h3><p data-t="g2p">Listen to the color name and find it</p></div></li>
-          <li class="game"><img src="landing/game-follow-instructions.webp" width="400" height="300" alt="" loading="lazy"><div><h3 data-t="g3">Follow Instructions</h3><p data-t="g3p">Listen and find the picture that matches</p></div></li>
-        </ul>
-      </div>
+  <section class="block-s s-blue" id="games">
+    <div class="wrap">
+      <h2 data-t="games">Learning games for ages 3 to 7</h2>
+      <p class="lead" data-t="gamesp">A growing library. Most play in English; a few are in Hebrew.</p>
 
-      <div class="group">
-        <div class="group-head"><span class="tag pro">Pro</span><p data-t="prop">+ 8 more games</p></div>
-        <ul class="games">
-          <li class="game"><img src="landing/game-number-sort.webp" width="400" height="292" alt="" loading="lazy"><div><h3 data-t="g4">Number Sort</h3><p data-t="g4p">Drag the numbers into order, smallest to biggest</p></div></li>
-          <li class="game"><img src="landing/game-block-tower.webp" width="400" height="300" alt="" loading="lazy"><div><h3 data-t="g5">Block Tower</h3><p data-t="g5p">Listen to the number, drop blocks onto the tower and count them</p></div></li>
-          <li class="game"><img src="landing/game-star-runner.webp" width="400" height="300" alt="" loading="lazy"><div><h3 data-t="g6">Star Runner</h3><p data-t="g6p">Run and jump to catch the number stars in the right order</p></div></li>
-          <li class="game"><img src="landing/game-simon.webp" width="400" height="292" alt="" loading="lazy"><div><h3 data-t="g7">Simon</h3><p data-t="g7p">Watch the pads light up, then tap them in the same order</p></div></li>
-          <li class="game"><img src="landing/game-learn-words.webp" width="400" height="300" alt="" loading="lazy"><div><h3 data-t="g8">Learn New Words</h3><p data-t="g8p">120 words with pictures and spoken clues</p></div></li>
-          <li class="game"><img src="landing/game-alphabet.webp" width="400" height="292" alt="" loading="lazy"><div><h3 data-t="g9">Alphabet</h3><p data-t="g9p">Hebrew letters: listen to the letter and find it</p></div></li>
-          <li class="game"><img src="landing/game-alphabet-garden.webp" width="400" height="300" alt="" loading="lazy"><div><h3 data-t="g10">Alphabet Garden</h3><p data-t="g10p">Hebrew letters: find the letter you hear and catch the flowers it is on</p></div></li>
-          <li class="game"><img src="landing/game-picture-puzzle.webp" width="400" height="300" alt="" loading="lazy"><div><h3 data-t="g11">Picture Puzzle</h3><p data-t="g11p">Drag the pieces into place and complete the picture (in Hebrew)</p></div></li>
-        </ul>
-        <p class="pro-extra" data-t="filter">Pro also adds the language filter: videos in languages you did not allow are skipped, and after repeated skips the app can open a child-safe search you set.</p>
+      <div class="shelf-head"><span class="sticker free" data-t="free">Free</span><p data-t="freep">3 games that take turns</p></div>
+      <ul class="shelf free reveal">
+        <li class="game"><svg viewBox="0 0 400 300" role="img" aria-hidden="true"><rect width="400" height="300" fill="#CDEEFF"></rect><g class="art" transform="translate(-48.9 -22.4) scale(1.119)"><g transform="translate(95 105) scale(1)"><path d="M0 52 q-8 14 0 28 t2 40" fill="none" stroke="#2B3A55" stroke-width="3.5" stroke-linecap="round"></path><ellipse cx="0" cy="0" rx="34" ry="42" fill="#FF5A5F" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></ellipse><ellipse cx="-12" cy="-16" rx="9" ry="13" fill="#fff" fill-opacity=".45"></ellipse><path d="M-8 46 L0 38 L8 46 Z" fill="#FF5A5F" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path></g><g transform="translate(165 80) scale(0.9)"><path d="M0 52 q-8 14 0 28 t2 40" fill="none" stroke="#2B3A55" stroke-width="3.5" stroke-linecap="round"></path><ellipse cx="0" cy="0" rx="34" ry="42" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></ellipse><ellipse cx="-12" cy="-16" rx="9" ry="13" fill="#fff" fill-opacity=".45"></ellipse><path d="M-8 46 L0 38 L8 46 Z" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path></g><g transform="translate(230 110) scale(0.85)"><path d="M0 52 q-8 14 0 28 t2 40" fill="none" stroke="#2B3A55" stroke-width="3.5" stroke-linecap="round"></path><ellipse cx="0" cy="0" rx="34" ry="42" fill="#2EC4B6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></ellipse><ellipse cx="-12" cy="-16" rx="9" ry="13" fill="#fff" fill-opacity=".45"></ellipse><path d="M-8 46 L0 38 L8 46 Z" fill="#2EC4B6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path></g><rect x="272" y="150" width="96" height="116" rx="18" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><text x="320" y="238" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="86" fill="#3A86FF" stroke="#2B3A55" stroke-width="5" paint-order="stroke" stroke-linejoin="round">3</text><circle cx="362" cy="152" r="22" fill="#2EB872" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><path d="M352 152 l7 8 l14 -16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><div><h4 data-t="g1">Balloons</h4><p data-t="g1p">Count the balloons and find the card with the number you hear</p></div></li>
+        <li class="game"><svg viewBox="0 0 400 300" role="img" aria-hidden="true"><rect width="400" height="300" fill="#FFF0D9"></rect><g class="art" transform="translate(-25.8 -45.3) scale(1.129)"><g transform="translate(80 120)"><path d="M-30 0 h60 l-6 92 a10 10 0 0 1 -10 9 h-28 a10 10 0 0 1 -10 -9 z" fill="#FF5A5F" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><rect x="-36" y="-12" width="72" height="18" rx="8" fill="#FF5A5F" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><path d="M-27 34 h54" stroke="#fff" stroke-width="10" stroke-opacity=".5"></path><path d="M-14 6 q0 22 -8 26 q-8 -4 -6 -26" fill="#FF5A5F" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path></g><g transform="translate(160 120)"><path d="M-30 0 h60 l-6 92 a10 10 0 0 1 -10 9 h-28 a10 10 0 0 1 -10 -9 z" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><rect x="-36" y="-12" width="72" height="18" rx="8" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><path d="M-27 34 h54" stroke="#fff" stroke-width="10" stroke-opacity=".5"></path><path d="M-14 6 q0 22 -8 26 q-8 -4 -6 -26" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path></g><g transform="translate(240 120)"><path d="M-30 0 h60 l-6 92 a10 10 0 0 1 -10 9 h-28 a10 10 0 0 1 -10 -9 z" fill="#2EC4B6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><rect x="-36" y="-12" width="72" height="18" rx="8" fill="#2EC4B6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><path d="M-27 34 h54" stroke="#fff" stroke-width="10" stroke-opacity=".5"></path><path d="M-14 6 q0 22 -8 26 q-8 -4 -6 -26" fill="#2EC4B6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path></g><g transform="translate(320 120)"><path d="M-30 0 h60 l-6 92 a10 10 0 0 1 -10 9 h-28 a10 10 0 0 1 -10 -9 z" fill="#3A86FF" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><rect x="-36" y="-12" width="72" height="18" rx="8" fill="#3A86FF" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><path d="M-27 34 h54" stroke="#fff" stroke-width="10" stroke-opacity=".5"></path><path d="M-14 6 q0 22 -8 26 q-8 -4 -6 -26" fill="#3A86FF" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path></g><path d="M40 238 H360" stroke="#E3A867" stroke-width="16" stroke-linecap="round"></path></g></svg><div><h4 data-t="g2">Choose Color</h4><p data-t="g2p">Listen to the color name and find it</p></div></li>
+        <li class="game"><svg viewBox="0 0 400 300" role="img" aria-hidden="true"><rect width="400" height="300" fill="#E3F7EE"></rect><g class="art" transform="translate(-18.4 -20.9) scale(1.055)"><rect x="40" y="80" width="96" height="120" rx="18" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><circle cx="88" cy="140" r="26" fill="#FF70A6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><rect x="152" y="60" width="110" height="150" rx="18" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><path d="M207 98 l34 60 h-68 z" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><rect x="278" y="80" width="96" height="120" rx="18" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><rect x="302" y="116" width="48" height="48" rx="8" fill="#8338EC" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><circle cx="248" cy="62" r="24" fill="#2EB872" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><path d="M236 62 l8 9 l16 -18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="200" cy="232" r="34" fill="#fff" fill-opacity=".7" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><path d="M224 256 l34 30" stroke="#2B3A55" stroke-width="12" stroke-linecap="round"></path></g></svg><div><h4 data-t="g3">Follow Instructions</h4><p data-t="g3p">Listen and find the picture that matches</p></div></li>
+      </ul>
+
+      <div class="shelf-head" style="margin-top:84px"><span class="sticker pro">Pro</span><p data-t="prop">Every game in the library and the language filter. A Google Play subscription; Play shows the price before you subscribe.</p></div>
+      <ul class="shelf pro reveal">
+        <li class="game"><svg viewBox="0 0 400 300" role="img" aria-hidden="true"><rect width="400" height="300" fill="#FFE3E4"></rect><g class="art" transform="translate(-47.0 -66.1) scale(1.235)"><rect x="54" y="150" width="84" height="84" rx="18" fill="#FF5A5F" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><text x="96" y="212" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="60" fill="#fff" stroke="#2B3A55" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1</text><rect x="158" y="110" width="84" height="124" rx="18" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><text x="200" y="190" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="60" fill="#fff" stroke="#2B3A55" stroke-width="5" paint-order="stroke" stroke-linejoin="round">2</text><rect x="262" y="70" width="84" height="164" rx="18" fill="#3A86FF" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><text x="304" y="172" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="60" fill="#fff" stroke="#2B3A55" stroke-width="5" paint-order="stroke" stroke-linejoin="round">3</text><path d="M60 266 H330 m-18 -14 l18 14 l-18 14" fill="none" stroke="#2B3A55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><div><h4 data-t="g4">Number Sort</h4><p data-t="g4p">Drag the numbers into order, smallest to biggest</p></div></li>
+        <li class="game"><svg viewBox="0 0 400 300" role="img" aria-hidden="true"><rect width="400" height="300" fill="#CDEEFF"></rect><g class="art" transform="translate(-46.4 -2.7) scale(1.058)"><rect x="140" y="196" width="120" height="72" rx="12" fill="#FF5A5F" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><rect x="150" y="128" width="100" height="70" rx="12" fill="#2EC4B6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><rect x="160" y="64" width="80" height="66" rx="12" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><g transform="rotate(-14 286 58)"><rect x="256" y="28" width="64" height="58" rx="12" fill="#3A86FF" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect></g><text x="200" y="250" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="44" fill="#fff" stroke="#2B3A55" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1</text><text x="200" y="180" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="44" fill="#fff" stroke="#2B3A55" stroke-width="5" paint-order="stroke" stroke-linejoin="round">2</text><text x="200" y="113" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="44" fill="#fff" stroke="#2B3A55" stroke-width="5" paint-order="stroke" stroke-linejoin="round">3</text><path d="M286 102 v26 M276 118 l10 10 l10 -10" fill="none" stroke="#2B3A55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><div><h4 data-t="g5">Block Tower</h4><p data-t="g5p">Listen to the number, drop blocks onto the tower and count them</p></div></li>
+        <li class="game"><svg viewBox="0 0 400 300" role="img" aria-hidden="true"><rect width="400" height="300" fill="#FFF0D9"></rect><g class="art" transform="translate(-12.7 -5.3) scale(1.064)"><path d="M30 250 C110 250 120 150 200 150 S290 70 370 70" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"></path><path d="M30 250 C110 250 120 150 200 150 S290 70 370 70" fill="none" stroke="#2B3A55" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"></path><g transform="translate(90 222)"><path d="M0 -34 L10 -11 L34 -10 L15 6 L21 30 L0 17 L-21 30 L-15 6 L-34 -10 L-10 -11 Z" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path></g><text x="90" y="235" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="30" fill="#2B3A55" stroke="#FFB400" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1</text><g transform="translate(200 136)"><path d="M0 -34 L10 -11 L34 -10 L15 6 L21 30 L0 17 L-21 30 L-15 6 L-34 -10 L-10 -11 Z" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path></g><text x="200" y="149" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="30" fill="#2B3A55" stroke="#FFB400" stroke-width="5" paint-order="stroke" stroke-linejoin="round">2</text><g transform="translate(318 74)"><path d="M0 -34 L10 -11 L34 -10 L15 6 L21 30 L0 17 L-21 30 L-15 6 L-34 -10 L-10 -11 Z" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path></g><text x="318" y="87" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="30" fill="#2B3A55" stroke="#FFB400" stroke-width="5" paint-order="stroke" stroke-linejoin="round">3</text></g></svg><div><h4 data-t="g6">Star Runner</h4><p data-t="g6p">Run and jump to catch the number stars in the right order</p></div></li>
+        <li class="game"><svg viewBox="0 0 400 300" role="img" aria-hidden="true"><rect width="400" height="300" fill="#E3F7EE"></rect><g class="art" transform="translate(-19.5 -13.4) scale(1.089)"><rect x="100" y="30" width="200" height="240" rx="40" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><circle cx="155" cy="95" r="38" fill="#FF5A5F" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="245" cy="95" r="44" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="245" cy="95" r="58" fill="none" stroke="#FFB400" stroke-width="5" stroke-opacity=".55"></circle><circle cx="155" cy="200" r="38" fill="#2EC4B6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="245" cy="200" r="38" fill="#3A86FF" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle></g></svg><div><h4 data-t="g7">Simon</h4><p data-t="g7p">Watch the pads light up, then tap them in the same order</p></div></li>
+        <li class="game"><svg viewBox="0 0 400 300" role="img" aria-hidden="true"><rect width="400" height="300" fill="#FFE3E4"></rect><g class="art" transform="translate(-34.5 -23.9) scale(1.122)"><rect x="48" y="60" width="170" height="190" rx="18" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><circle cx="133" cy="165" r="50" fill="#FF5A5F" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><path d="M133 116 q4 -22 22 -26" fill="none" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><path d="M140 104 q22 -20 40 -6 q-20 18 -40 6 z" fill="#2EB872" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><ellipse cx="116" cy="146" rx="10" ry="14" fill="#fff" fill-opacity=".45"></ellipse><path d="M240 70 h110 a20 20 0 0 1 20 20 v60 a20 20 0 0 1 -20 20 h-70 l-30 26 v-26 h-10 a20 20 0 0 1 -20 -20 v-60 a20 20 0 0 1 20 -20 z" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><rect x="268" y="108.0" width="12" height="24" rx="6" fill="#2B3A55"></rect><rect x="292" y="94.0" width="12" height="52" rx="6" fill="#2B3A55"></rect><rect x="316" y="102.0" width="12" height="36" rx="6" fill="#2B3A55"></rect><rect x="340" y="110.0" width="12" height="20" rx="6" fill="#2B3A55"></rect></g></svg><div><h4 data-t="g8">Learn New Words</h4><p data-t="g8p">120 words with pictures and spoken clues</p></div></li>
+        <li class="game"><svg viewBox="0 0 400 300" role="img" aria-hidden="true"><rect width="400" height="300" fill="#FFF0D9"></rect><g class="art" transform="translate(-24.8 -2.0) scale(1.102)"><rect x="42" y="64" width="96" height="120" rx="18" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><text x="90" y="152" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="78" fill="#FF5A5F" stroke="#2B3A55" stroke-width="5" paint-order="stroke" stroke-linejoin="round">א</text><g transform="rotate(-4 200 150)"><rect x="152" y="52" width="106" height="132" rx="18" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><text x="205" y="150" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="84" fill="#FFB400" stroke="#2B3A55" stroke-width="5" paint-order="stroke" stroke-linejoin="round">ב</text></g><rect x="272" y="64" width="96" height="120" rx="18" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><text x="320" y="152" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="78" fill="#2EC4B6" stroke="#2B3A55" stroke-width="5" paint-order="stroke" stroke-linejoin="round">ג</text><circle cx="250" cy="62" r="22" fill="#2EB872" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><path d="M240 62 l7 8 l14 -16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 236 H360" stroke="#E3A867" stroke-width="16" stroke-linecap="round"></path></g></svg><div><h4 data-t="g9">Alphabet</h4><p data-t="g9p">Hebrew letters: listen to the letter and find it</p></div></li>
+        <li class="game"><svg viewBox="0 0 400 300" role="img" aria-hidden="true"><rect width="400" height="300" fill="#E3F7EE"></rect><path d="M-10 250 Q100 232 200 250 T410 250 V310 H-10 Z" fill="#9BDB7A" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><g class="art" transform="translate(-20.4 -4.3) scale(1.102)"><path d="M88 240 V150" stroke="#2E8B57" stroke-width="7" stroke-linecap="round"></path><circle cx="88" cy="90" r="22" fill="#FF70A6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="118" cy="120" r="22" fill="#FF70A6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="88" cy="150" r="22" fill="#FF70A6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="58" cy="120" r="22" fill="#FF70A6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="88" cy="120" r="24" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><text x="88" y="132" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="34" fill="#2B3A55" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">א</text><path d="M200 240 V122" stroke="#2E8B57" stroke-width="7" stroke-linecap="round"></path><circle cx="200" cy="62" r="22" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="230" cy="92" r="22" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="200" cy="122" r="22" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="170" cy="92" r="22" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="200" cy="92" r="24" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><text x="200" y="104" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="34" fill="#2B3A55" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">ב</text><path d="M312 240 V158" stroke="#2E8B57" stroke-width="7" stroke-linecap="round"></path><circle cx="312" cy="98" r="22" fill="#8338EC" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="342" cy="128" r="22" fill="#8338EC" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="312" cy="158" r="22" fill="#8338EC" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="282" cy="128" r="22" fill="#8338EC" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="312" cy="128" r="24" fill="#fff" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><text x="312" y="140" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="34" fill="#2B3A55" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">ג</text></g></svg><div><h4 data-t="g10">Alphabet Garden</h4><p data-t="g10p">Hebrew letters: find the letter you hear and catch the flowers it is on</p></div></li>
+        <li class="game"><svg viewBox="0 0 400 300" role="img" aria-hidden="true"><rect width="400" height="300" fill="#CDEEFF"></rect><g class="art" transform="translate(-86.0 -52.5) scale(1.350)"><rect x="90" y="60" width="110" height="90" rx="10" fill="#3A86FF" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><rect x="200" y="60" width="110" height="90" rx="10" fill="#FFB400" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><rect x="90" y="150" width="110" height="90" rx="10" fill="#2EC4B6" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><g transform="translate(18 -14) rotate(8 255 195)"><rect x="200" y="150" width="110" height="90" rx="10" fill="#FF5A5F" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></rect><circle cx="200" cy="195" r="16" fill="#FF5A5F" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle></g><circle cx="200" cy="105" r="16" fill="#3A86FF" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><circle cx="145" cy="150" r="16" fill="#3A86FF" stroke="#2B3A55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></circle><rect x="200" y="150" width="110" height="90" rx="10" fill="none" stroke="#2B3A55" stroke-width="4" stroke-dasharray="10 9" stroke-opacity=".45"></rect></g></svg><div><h4 data-t="g11">Picture Puzzle</h4><p data-t="g11p">Drag the pieces into place and complete the picture (in Hebrew)</p></div></li>
+      </ul>
+
+    </div>
+  </section>
+
+  <section class="block-s s-cream2" id="parents">
+    <div class="wrap">
+      <h2 data-t="ctl">Parental controls</h2>
+      <p class="lead" data-t="ctlp">Every setting is behind a parent lock: which games are on, how often a game comes up, and the languages.</p>
+      <div class="controls reveal">
+        <div class="control">
+          <div class="device"><div class="app" role="img" aria-label="The PlayAndThen home screen with its on and off switch, and My Games"><div class="app-top"><b>PlayAndThen</b><span class="sw on" aria-hidden="true"><i></i></span></div><div class="app-card"><p class="app-h" data-t="mygames">My Games</p><div class="app-row"><i class="dot" style="background:#FF5A5F"></i><span data-t="g1">Balloons</span><span class="sw on" aria-hidden="true"><i></i></span></div><div class="app-row"><i class="dot" style="background:#FFB400"></i><span data-t="g2">Choose Color</span><span class="sw on" aria-hidden="true"><i></i></span></div><div class="app-row"><i class="dot" style="background:#2EC4B6"></i><span data-t="g3">Follow Instructions</span><span class="sw on" aria-hidden="true"><i></i></span></div></div></div></div>
+          <div><h3 data-t="c1">An on/off switch</h3><p data-t="c1p">Switch PlayAndThen on and off from its home screen. All settings sit behind a parent lock.</p></div>
+        </div>
+        <div class="control">
+          <div class="device note"><div class="screen"><div class="clock" aria-hidden="true">10:00</div><div class="notif" role="img" aria-label="The PlayAndThen notification with its Turn off button"><div class="nh"><img src="landing/favicon-32.png" alt="" width="20" height="20">PlayAndThen</div><p class="nt" data-t="ntitle">PlayAndThen is on</p><p class="na" data-t="naction">Turn off</p></div></div></div>
+          <div><h3 data-t="c2">Off only with a parent</h3><p data-t="c2p">While PlayAndThen is on, a notification shows a Turn off button that first asks a parent question. When it is off, one tap turns it back on.</p></div>
+        </div>
+        <div class="control">
+          <div class="device"><div class="app" role="img" aria-label="The timing setting: a game on a timer, every 300 seconds"><div class="app-card"><p class="app-h" data-t="when">When to Show Games</p><div class="app-radio"><i></i><span data-t="after">After each video</span></div><div class="app-radio on"><i></i><span data-t="timer">On a timer</span></div><div class="app-line" style="margin-top:8px"><p class="app-sub" data-t="every">Show a game every</p><p class="app-val" data-t="secs">300 sec</p></div><div class="app-slider" aria-hidden="true"><i></i></div></div><div class="app-card"><div class="app-line"><p class="app-h" data-t="rounds">Rounds</p><p class="app-val">3</p></div><div class="app-slider r" aria-hidden="true"><i></i></div></div></div></div>
+          <div><h3 data-t="c3">You choose how often</h3><p data-t="c3p">Every few minutes, or after each video.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="parents">
+  <section class="block-s s-mint" id="data">
     <div class="wrap">
-      <h2 data-t="ctl">Parents stay in control</h2>
-      <div class="control">
-        <div class="ctl">
-          <div class="shot"><img class="en-only" src="landing/home-en.webp" width="540" height="924" alt="The parent home screen with the on and off switch" loading="lazy"><img class="he-only" src="landing/home-he.webp" width="540" height="924" alt="מסך הבית של ההורים עם מתג ההפעלה והכיבוי" loading="lazy"></div>
-          <h3 data-t="c1">On when you want it</h3><p data-t="c1p">Switch PlayAndThen on and off from its home screen. All settings sit behind a parent lock.</p>
-        </div>
-        <div class="ctl">
-          <div class="shot card"><img class="en-only" src="landing/notification-en.webp" width="720" height="250" alt="The PlayAndThen notification with its Turn off button" loading="lazy"><img class="he-only" src="landing/notification-he.webp" width="720" height="250" alt="ההתראה של PlayAndThen עם כפתור הכיבוי" loading="lazy"></div>
-          <h3 data-t="c2">Off only with a parent</h3><p data-t="c2p">While PlayAndThen is on, a notification shows a Turn off button that first asks a parent question. When it is off, one tap turns it back on.</p>
-        </div>
-        <div class="ctl">
-          <div class="shot"><img class="en-only" src="landing/timing-en.webp" width="540" height="924" alt="The timing setting, with a game on a timer" loading="lazy"><img class="he-only" src="landing/timing-he.webp" width="540" height="924" alt="הגדרת התזמון, עם משחק לפי טיימר" loading="lazy"></div>
-          <h3 data-t="c3">You choose how often</h3><p data-t="c3p">A game every few minutes, at the pace you set, or on every new video.</p>
+      <h2 data-t="data">Your child's data</h2>
+      <div class="data-grid">
+        <svg viewBox="0 0 200 220" aria-hidden="true">
+          <path d="M100 12 L176 42 V104 C176 152 144 188 100 206 C56 188 24 152 24 104 V42 Z" fill="#fff" stroke="#2B3A55" stroke-width="7" stroke-linejoin="round"></path>
+          <path d="M100 30 L160 54 V104 C160 142 136 170 100 186 C64 170 40 142 40 104 V54 Z" fill="#9BEBC1"></path>
+          <rect x="70" y="94" width="60" height="52" rx="10" fill="#2B3A55"></rect>
+          <path d="M80 94 V80 a20 20 0 0 1 40 0 V94" fill="none" stroke="#2B3A55" stroke-width="9" stroke-linecap="round"></path>
+          <circle cx="100" cy="116" r="7" fill="#FFC83D"></circle><rect x="97" y="118" width="6" height="14" rx="3" fill="#FFC83D"></rect>
+        </svg>
+        <div>
+          <ul class="promises">
+            <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#FF8A8E" stroke="#2B3A55" stroke-width="3"></circle><circle cx="22" cy="17" r="5.5" fill="#fff" stroke="#2B3A55" stroke-width="3"></circle><path d="M12.5 32a9.5 9.5 0 0 1 19 0" fill="#fff" stroke="#2B3A55" stroke-width="3" stroke-linecap="round"></path><path d="M11 11l22 22" stroke="#2B3A55" stroke-width="3.4" stroke-linecap="round"></path></svg><h3 data-t="p1">No account</h3><p data-t="p1p">Nothing to sign up for, and no ads: the app reads no advertising ID.</p></li>
+            <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#7FB0FF" stroke="#2B3A55" stroke-width="3"></circle><path d="M11 22 L22 12 L33 22 V32 H11 Z" fill="#fff" stroke="#2B3A55" stroke-width="3" stroke-linejoin="round"></path><rect x="19" y="24" width="6" height="8" fill="#2B3A55"></rect></svg><h3 data-t="p2">Titles stay on the phone</h3><p data-t="p2p">Video titles and screen content are processed on your device and are not collected.</p></li>
+            <li><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#5FD6CA" stroke="#2B3A55" stroke-width="3"></circle><path d="M14 22.5l5.5 5.5L30 17" fill="none" stroke="#2B3A55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><h3 data-t="p3">You decide</h3><p data-t="p3p">Usage analytics are sent only if you agree in the app.</p></li>
+          </ul>
+          <details class="fine"><summary data-t="fine">The fine print</summary>
+            <ul>
+              <li data-t="d3">From the first launch, the app sends crash reports, loads its settings and checks the subscription, each with a random ID for this install.</li>
+              <li data-t="d4">After you accept the in-app disclosure, game and settings events, purchases and your approximate region go to Firebase Analytics.</li>
+              <li data-t="d5">With the Pro language filter on, a title's language is checked on the device and Google gets only the detected language, never the title.</li>
+              <li data-t="d6">To have your data deleted, write to <a href="mailto:mishaannatech@gmail.com">mishaannatech@gmail.com</a>.</li>
+            </ul>
+          </details>
+          <a class="policy" href="https://mishanius.github.io/PlayAndThen/privacy-policy.html" data-t="policy">Read the full privacy policy</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="data">
+  <section class="block-s s-faq" id="faq">
     <div class="wrap">
-      <h2 data-t="data">Your data</h2>
-      <div class="data">
-        <ul>
-          <li data-t="d1">No account and no ads; the app reads no advertising ID.</li>
-          <li data-t="d2">Video titles and screen content are processed on your device and are not collected.</li>
-          <li data-t="d3">From the first launch, the app sends crash reports, loads its settings and checks the subscription, each with a random ID for this install.</li>
-          <li data-t="d4">Game and settings events, purchases and your approximate region go to Firebase Analytics only after you accept the in-app disclosure.</li>
-          <li data-t="d5">With the Pro language filter on, a title's language is checked on the device and Google gets only the detected language, never the title.</li>
-          <li data-t="d6">To have your data deleted, write to <a href="mailto:mishaannatech@gmail.com">mishaannatech@gmail.com</a>.</li>
-        </ul>
-        <p class="more"><a href="privacy-policy.html" data-t="policy">Read the full privacy policy</a></p>
+      <h2>Questions parents ask</h2>
+      <div class="faq">
+        <details><summary>What age is PlayAndThen for?</summary><p>Children aged 3 to 7.</p></details>
+        <details><summary>Does it work with YouTube Kids?</summary><p>Yes. It works with YouTube and YouTube Kids on Android phones and tablets.</p></details>
+        <details><summary>Is there an iPhone version?</summary><p>No. PlayAndThen is for Android only.</p></details>
+        <details><summary>Can my child turn it off?</summary><p>Turning it off from the notification asks a parent question first, and every setting is behind a parent lock.</p></details>
+        <details><summary>What does it cost?</summary><p>Balloons, Choose Color and Follow Instructions are free. Pro adds every game in the library and the language filter. It is a subscription through Google Play, which shows the price before you subscribe.</p></details>
+        <details><summary>Is it speech therapy?</summary><p>No. Some of our games are based on games speech therapists use, such as following instructions and position words. We are not professionals, and the app does not replace a speech therapist.</p></details>
+        <details><summary>What does the app send?</summary><p>No account and no ads. Video titles and what is on the screen stay on the phone. From the first launch the app sends crash reports, loads its settings and checks the subscription. Game events are sent only after you agree in the app. The privacy policy has the details.</p></details>
+        <details><summary>Can my child watch videos in two languages?</summary><p>Yes, with Pro. In the language filter you can allow more than one language, such as Hebrew and English. A video in any other language is skipped.</p></details>
       </div>
     </div>
   </section>
+  <section class="block-s s-sun" id="get">
+    <div class="wrap end">
+      <div class="end-copy">
+        <h2 data-t="endh">Try the 3 free games</h2>
+        <p data-t="endp">The interface is in English, Hebrew and Russian.</p>
 
-  <div class="end">
-    <div class="wrap">
-      <h2 data-t="endh">Try it with the 3 free games</h2>
-      <p data-t="endp">The interface is in English, Hebrew and Russian.</p>
-      <a class="badge play" href="https://play.google.com/store/apps/details?id=com.ptitsyn.playandthen&amp;hl=en">
-        <img class="en-only" src="landing/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250" loading="lazy">
-        <img class="he-only" src="landing/google-play-badge-iw.png" alt="כעת ב-Google Play" width="646" height="250" loading="lazy">
-      </a>
+        <a class="badge play" href="https://play.google.com/store/apps/details?id=com.ptitsyn.playandthen&amp;hl=en">
+          <img  src="landing/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250" loading="lazy">
+          
+        </a>
+        <p class="end-offer"><span class="free-pill"><i></i><span data-t="pills2">Ages 3 to 7, 3 free games</span></span></p>
+      </div>
+      <i class="mon"></i>
     </div>
-  </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="cols">
-      <p><span data-t="by">PlayAndThen, by Anna Kontorovich</span></p>
+      <p data-t="by">PlayAndThen, by Anna</p>
       <p><span data-t="contact">Contact:</span> <a href="mailto:mishaannatech@gmail.com">mishaannatech@gmail.com</a></p>
-      <p><a href="privacy-policy.html" data-t="policy2">Privacy policy</a></p>
+      <p><a href="https://mishanius.github.io/PlayAndThen/privacy-policy.html" data-t="policy2">Privacy policy</a></p>
     </div>
     <p class="legal" data-t="legal">Google Play and the Google Play logo are trademarks of Google LLC. YouTube and YouTube Kids are trademarks of Google LLC. PlayAndThen is not affiliated with Google.</p>
   </div>
 </footer>
 
-<style>html:not(.he) .he-only, html.he .en-only { display: none; }</style>
+
 <script>
-  /* The Hebrew text (from the Hebrew Play listing). English is the page itself. */
-  (function () {
-    var h = document.documentElement;
-    if (h.className !== 'he') return;
-    var T = {
-      h1: 'זמן מסך שהופך לזמן למידה',
-      lede: 'בזמן שהילד צופה ב-YouTube או ב-YouTube Kids, משחק למידה קצר מופיע על המסך בקצב שאתם קובעים: הילד משחק כדקה, והסרטון ממשיך.',
-      note: 'לילדים בגילאי 3 עד 7, באנדרואיד. מתחילים בחינם עם 3 משחקים.',
-      how: 'איך זה עובד',
-      s1: 'מגדירים פעם אחת', s1p: 'האפליקציה משתמשת בשירות הנגישות של אנדרואיד כדי לזהות מתי מתנגן סרטון. אתם מפעילים את השירות אחרי הסבר מלא באפליקציה, ואפשר לכבות אותו בכל רגע.',
-      s2: 'הילד צופה', s2p: 'עובד עם YouTube ו-YouTube Kids. אתם קובעים כל כמה זמן מופיע משחק: כל כמה דקות, או בכל סרטון חדש.',
-      s3: 'משחק, ואז הסרטון', s3p: 'משחק למידה קצר מופיע מעל הסרטון. הילד משחק כדקה, והסרטון ממשיך.',
-      games: '11 משחקי למידה',
-      gamesp: 'מספרים, צבעים, מילים ואותיות. מפלצת חמודה מקריאה כל שאלה. כל תשובה נכונה זוכה לחגיגה, ואחרי טעות המשחק מראה את התשובה הנכונה ועובר לשאלה חדשה.',
-      free: 'חינם', freep: '3 משחקים, כולם פעילים ומתחלפים ביניהם', prop: 'ועוד 8 משחקים',
-      g1: 'בלונים', g1p: 'סופרים את הבלונים ומוצאים את הכרטיס עם המספר ששומעים',
-      g2: 'בחר צבע', g2p: 'מקשיבים לשם הצבע ומוצאים אותו',
-      g3: 'עקוב אחר הוראות', g3p: 'מקשיבים ומוצאים את התמונה המתאימה',
-      g4: 'סדר מספרים', g4p: 'גוררים את המספרים לפי הסדר, מהקטן לגדול',
-      g5: 'מגדל קוביות', g5p: 'מקשיבים למספר, מפילים קוביות על המגדל וסופרים אותן',
-      g6: 'רץ הכוכבים', g6p: 'רצים, קופצים ותופסים את הכוכבים עם המספרים לפי הסדר',
-      g7: 'סיימון', g7p: 'צופים בכפתורים שנדלקים ולוחצים עליהם באותו הסדר',
-      g8: 'לומדים מילים חדשות', g8p: '120 מילים עם תמונות ורמזים קוליים',
-      g9: 'אלף-בית', g9p: 'מקשיבים לאות ומוצאים אותה',
-      g10: 'גן האותיות', g10p: 'מוצאים את האות ששומעים ותופסים את הפרחים שהאות מופיעה עליהם',
-      g11: 'פאזל תמונות', g11p: 'גוררים את החלקים למקומם ומרכיבים את התמונה',
-      filter: 'Pro מוסיף גם סינון שפות: האפליקציה מדלגת על סרטונים בשפות שלא אישרתם, ואחרי כמה דילוגים היא יכולה לפתוח חיפוש בטוח לילדים שהגדרתם.',
-      ctl: 'ההורים בשליטה',
-      c1: 'פועל כשאתם רוצים', c1p: 'מפעילים ומכבים את PlayAndThen ממסך הבית שלו. כל ההגדרות מוגנות בנעילת הורים.',
-      c2: 'רק הורה מכבה', c2p: 'כש-PlayAndThen פועל, מוצגת התראה עם כפתור כיבוי, ולפני הכיבוי מופיעה שאלת הורים. כשהוא כבוי, לחיצה אחת מפעילה אותו שוב.',
-      c3: 'אתם קובעים כל כמה זמן', c3p: 'משחק כל כמה דקות, בקצב שאתם קובעים, או בכל סרטון חדש.',
-      data: 'המידע שלכם',
-      d1: 'בלי חשבון ובלי פרסומות; האפליקציה לא ניגשת למזהה הפרסום.',
-      d2: 'כותרות הסרטונים ותוכן המסך מעובדים במכשיר שלכם ולא נאספים.',
-      d3: 'מההפעלה הראשונה האפליקציה שולחת דיווחי קריסות, טוענת את ההגדרות שלה ובודקת את המנוי, כל אחד מהם עם מזהה אקראי של ההתקנה.',
-      d4: 'אירועי משחק והגדרות, רכישות והאזור המשוער שלכם נשלחים ל-Firebase Analytics רק אחרי שאתם נותנים הסכמה במסך ההסבר באפליקציה.',
-      d5: 'כשסינון השפות של Pro פועל, שפת הכותרת נבדקת במכשיר, ו-Google מקבלת רק את השפה שזוהתה, ולא את הכותרת עצמה.',
-      d6: 'למחיקת המידע שלכם כתבו <span class="nw">ל-<a href="mailto:mishaannatech@gmail.com">mishaannatech@gmail.com</a></span>.',
-      policy: 'למדיניות הפרטיות המלאה',
-      endh: 'נסו בחינם את 3 המשחקים', endp: 'הממשק בעברית, באנגלית וברוסית.',
-      by: 'PlayAndThen, מאת אנה קונטורוביץ׳', contact: 'יצירת קשר:', policy2: 'מדיניות פרטיות',
-      legal: 'Google Play והלוגו של Google Play הם סימנים מסחריים של Google LLC. YouTube ו-YouTube Kids הם סימנים מסחריים של Google LLC. PlayAndThen אינו קשור ל-Google.'
-    };
-    var els = document.querySelectorAll('[data-t]');
-    for (var i = 0; i < els.length; i++) { // a one-letter Hebrew prefix and its Latin word never part at a line end
-      var k = els[i].getAttribute('data-t');
-      if (T[k]) els[i].innerHTML = T[k].replace(/(^|[\s(])([\u05D0-\u05EA]{1,2})-([A-Za-z][\w.]*(?: Kids| Play| Analytics)?)/g, '$1<span class="nw">$2-$3</span>');
-    }
-    var play = document.querySelectorAll('a.play');
-    for (var j = 0; j < play.length; j++) play[j].href = play[j].href.replace('hl=en', 'hl=iw');
-    document.title = 'PlayAndThen: משחקי למידה לילדים בזמן מסך';
-    document.body.style.visibility = 'visible';
+  (function () { /* the scroll reveals: a row lands once, when it comes into view; without IntersectionObserver everything just shows */
+    var h = document.documentElement; if (!('IntersectionObserver' in window)) return; h.className += ' io';
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
+    var r = document.querySelectorAll('.reveal'); for (var i = 0; i < r.length; i++) io.observe(r[i]);
   })();
 </script>
-</body>
-</html>
+<style>.nw { white-space: nowrap; }</style>
+
+
+</body></html>
