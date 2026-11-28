@@ -7,8 +7,42 @@
   (function () { var q = /[?&]lang=(he|en)\b/.exec(location.search), n = navigator.languages || [navigator.language || ''], tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     var he = /^(he|iw)\b/i.test(n[0] || '') || /^Asia\/(Jerusalem|Tel_Aviv)$/.test(tz);
-    if (q ? q[1] === 'he' : he) location.replace('he/' + location.search.replace(/([?&])lang=he(&|$)/, '$1').replace(/[?&]$/, '') + location.hash);
+    if (q ? q[1] === 'he' : he) window.ptGo = 1, location.replace('he/' + location.search.replace(/([?&])lang=he(&|$)/, '$1').replace(/[?&]$/, '') + location.hash);
     else if (he) document.documentElement.className += ' hl'; })();
+</script><script>
+  /* W-4: Google Analytics 4 with Consent Mode v2. Europe (by time zone): analytics denied, nothing loads until Accept in the
+     bar. Elsewhere: granted, gtag.js loads at once, async. Ad storage is always denied (no ads features). The only memory of
+     the choice is GA's own _ga cookie (set only after consent); we add no cookie or storage of our own. */
+  window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); }
+  (function () {
+    if (window.ptGo) return; /* D50: this page is leaving for /he/ */
+    var d = document.documentElement, tz = '', on = false;
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var eu = /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik)|Asia\/(Nicosia|Famagusta)|Arctic\/Longyearbyen)/.test(tz), ok = !eu || /(^|; )_ga=/.test(document.cookie);
+    gtag('consent', 'default', { analytics_storage: ok ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('set', 'ads_data_redaction', true);
+    function load() {
+      if (on) return; on = true; gtag('js', new Date()); gtag('config', 'G-PFPT3CS9RD', { allow_google_signals: false, allow_ad_personalization_signals: false });
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-PFPT3CS9RD'; document.head.appendChild(s);
+    }
+    function choose(yes) {
+      gtag('consent', 'update', { analytics_storage: yes ? 'granted' : 'denied' });
+      if (yes) load(); else { on = false; document.cookie.split('; ').forEach(function (c) { var n = c.split('=')[0];
+        if (/^_ga/.test(n)) [location.hostname, ''].forEach(function (m) { document.cookie = n + '=; Max-Age=0; path=/' + (m ? '; domain=' + m : ''); }); }); }
+      d.className = d.className.replace(/ ask\b/g, '');
+    }
+    if (eu) d.className += ok ? ' eu' : ' eu ask';
+    if (ok) load();
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('a, button'); if (!t) return;
+      var c = t.getAttribute('data-consent'); if (c) return choose(c === 'yes');
+      if (t.classList.contains('cookie-set')) return void (d.className += ' ask');
+      if (!on) return;
+      var pos = t.closest('header') ? 'top' : t.closest('footer') ? 'footer' : (t.closest('section[id]') || {}).id || 'page';
+      if (/^https:\/\/play\.google\.com\//.test(t.href)) gtag('event', 'play_store_click', { page_language: d.lang, position: pos });
+      else if (t.classList.contains('lang-sw')) gtag('event', 'lang_switch', { from_language: d.lang, to_language: t.getAttribute('hreflang'), position: pos });
+    });
+  })();
 </script>
 <title>Educational games for kids during screen time | PlayAndThen</title>
 <meta name="description" content="Short learning games for children 3 to 7 during YouTube or YouTube Kids, some based on speech therapy games. Parental controls and a language filter.">
@@ -369,6 +403,19 @@ footer a:focus-visible { outline-color: #fff; } /* the ink ring was invisible on
 html:not(.hl) .lang-he { display: none; }
 @media (max-width: 374px) { /* the brand and the pill side by side at 320 px (the brand needs 213 px of 280 alone) */
   html.hl .brand, html[lang="he"] .brand { font-size: 22px; gap: 8px; } .top .lang-sw { padding: 0 12px; } }
+</style><style>
+.consent { display: none; position: fixed; z-index: 50; left: 12px; right: 12px; bottom: 12px; max-width: 660px; margin: 0 auto; padding: 14px 14px 14px 20px; border-radius: 20px; background: #fff; color: #2B3A55; box-shadow: 0 12px 32px rgba(43, 58, 85, .22), inset 0 0 0 2px rgba(43, 58, 85, .1); font: 400 15px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+html.ask .consent { display: flex; animation: consent-in 300ms cubic-bezier(.23, 1, .32, 1) both; }
+.consent p { margin: 0; flex: 1 1 300px; } .consent a { color: inherit; font-weight: 600; }
+.consent div { display: flex; gap: 8px; margin-inline-start: auto; }
+.consent button { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid #2B3A55; background: #fff; color: #2B3A55; font: 600 16px/1 'Fredoka', system-ui, sans-serif; cursor: pointer; transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
+.consent button[data-consent="yes"] { background: #2B3A55; color: #fff; }
+.consent button:active { transform: scale(.97); }
+.consent button:focus-visible, .consent a:focus-visible { outline: 3px solid #2B3A55; outline-offset: 3px; }
+.cookie-set { background: none; border: 0; padding: 3px 0; min-height: 24px; color: #fff; font: inherit; text-decoration: underline; cursor: pointer; }
+html:not(.eu) .eu-only { display: none; }
+@keyframes consent-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { html.ask .consent { animation-name: consent-fade; } @keyframes consent-fade { from { opacity: 0; } } }
 </style></head>
 <body>
 <a class="skip-link" href="#main" data-t="skip">Skip to content</a>
@@ -589,6 +636,7 @@ html:not(.hl) .lang-he { display: none; }
       <p><span data-t="contact">Contact:</span> <a href="mailto:mishaannatech@gmail.com">mishaannatech@gmail.com</a></p>
       <p><a href="https://mishanius.github.io/PlayAndThen/privacy-policy.html" data-t="policy2">Privacy policy</a></p>
       <p class="lang-he"><a class="lang-sw" href="he/" hreflang="he" lang="he">עברית</a></p>
+      <p class="eu-only"><button type="button" class="cookie-set">Cookie settings</button></p>
     </div>
     <p class="legal" data-t="legal">Google Play and the Google Play logo are trademarks of Google LLC. YouTube and YouTube Kids are trademarks of Google LLC. PlayAndThen is not affiliated with Google.</p>
   </div>
@@ -609,4 +657,5 @@ html:not(.hl) .lang-he { display: none; }
 <style>.nw { white-space: nowrap; }</style>
 
 
+<div class="consent" role="region" aria-label="Cookies"><p>This site uses Google Analytics cookies to count visits and clicks. <a href="https://mishanius.github.io/PlayAndThen/privacy-policy.html#website">Privacy policy</a></p><div><button type="button" data-consent="no">Decline</button><button type="button" data-consent="yes">Accept</button></div></div>
 </body></html>
