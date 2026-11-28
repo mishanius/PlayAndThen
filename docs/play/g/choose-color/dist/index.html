@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Choose Color Game</title>
+  <link rel="stylesheet" href="theme.css?v=4">
+  <style>
+    /* G-1: theme.css holds the scene, the monster stage, the bubble, the card and its states; this keeps the layout,
+       the wheel and the pots. No :hover anywhere (it sticks after a tap on Android). */
+    body { display: flex; --reveal: #fff; --reveal-edge: var(--ink); --reveal-glow: transparent; } /* a colour-neutral reveal: gold is a hue */
+    #game-container { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 11vh; }
+
+    /* the toy wheel: it stands on the floor, white gutters, the shadow stays below the turning layer */
+    #wheel { width: 72vh; height: 72vh; max-width: 70vw; margin-bottom: 8vh; /* a lifted bottom slice stays above the floor, the top one on screen */ overflow: visible; filter: drop-shadow(0 1.2vh 0 rgba(60,30,10,.25)); }
+    /* ROAST-2 S1 and S2: nothing here touches an answer's colour (no opacity, no grayscale), and the win is never locked */
+    .locked:not(.won) #wheel .spinner { transform: scale(.95); } /* a voice plays: the wheel waits, the stand stays on the floor */
+    #wheel .spinner { transform-origin: 50px 50px; transition: transform .2s var(--press); }
+    #wheel .slice { transform-origin: 50px 50px; transition: transform .28s var(--pop); }
+    #wheel .slice path { transform-origin: 50px 50px; }
+    #wheel .face { stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; cursor: pointer; }
+    #wheel .face:active { transform: scale(.97); }
+    #wheel .hub { cursor: pointer; }
+    #wheel .hubcap { transform-origin: 50px 50px; transition: transform .2s var(--press); }
+    #wheel .hubcap:active { transform: scale(.94); } /* the press says "again", not an answer */
+    .locked:not(.won) #wheel .hubcap { transform: scale(.95); } /* it waits with the wheel */
+    #wheel .hubcap.enter { animation: grow .7s var(--pop); } /* it grows in with the wheel, without turning */
+    @keyframes grow { from { transform: scale(.6); opacity: 0; } }
+    #wheel .face.pale { stroke: currentColor; stroke-width: .8; } /* a lighter ink edge, so its end at the hub is not a heavy cap */
+    #wheel .over { display: none; pointer-events: none; }
+    /* the lifted answer (ROAST-3 C6): inside the rim, a 1.2vmin outline and a white glow; its fill stays solid */
+    #wheel .cell-reveal, #wheel .cell-correct { filter: url(#glow); }
+    /* the win: the same white line with ink edges as the reveal (a green line vanished on a green answer); the green badge says "right" */
+    #wheel .cell-correct .face { stroke: currentColor; stroke-width: 2.4; }
+    #wheel .cell-correct .over { display: inline; fill: none; stroke: #fff; stroke-width: 1.4; }
+    #wheel .cell-correct path { animation: win .5s var(--pop) 2; }
+    /* the reveal: a colour-neutral white ring with an ink outline (a gold ring is itself a hue, next to yellow) */
+    #wheel .cell-reveal .face { stroke: currentColor; stroke-width: 2.4; }
+    #wheel .cell-reveal .over { display: inline; fill: none; stroke: #fff; stroke-width: 1.4; }
+    #wheel .cell-reveal path { animation: beat .5s var(--pop) 2; }
+    /* wrong: it steps back by shape only, with a solid fill (ROAST-3 C1), and cannot be tapped again */
+    #wheel .cell-incorrect { transform: scale(.9); pointer-events: none; }
+    .won #wheel .slice:not(.cell-correct) { transform: scale(.92); transition: transform .3s var(--pop) .9s; } /* once the spin settles */
+    #wheel .cell-incorrect path { animation: wobble .42s var(--shake); }
+    #wheel .enter { animation: enter .7s var(--pop); }
+    #wheel .spin { transition: transform .9s cubic-bezier(.34,1.3,.64,1); }
+    #wheel .badge { animation: badge .3s var(--pop) both; }
+    #wheel .badge circle { fill: var(--correct); stroke: #1E9A5C; stroke-width: .8; }
+    @keyframes win { 50% { transform: scale(1.03); } } /* both pulses keep the lifted slice inside the rim (game.test.ts) */
+    @keyframes beat { 50% { transform: scale(1.03); } }
+    @keyframes wobble { 20% { transform: translateX(-2.5px); } 40% { transform: translateX(2px); } 60% { transform: translateX(-1.4px); } 80% { transform: translateX(.6px); } }
+    @keyframes enter { from { transform: rotate(-120deg) scale(.6); opacity: 0; } }
+
+    /* easy mode: 4 paint pots on toy cards instead of the wheel */
+    #pots, body.pots #wheel { display: none; }
+    /* ROAST-3 C5: the pots stand on a low wooden table, so the row's centre sits near 55vh */
+    body.pots #pots { position: relative; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 18vh; }
+    #pots::before { content: ''; position: absolute; left: 0; right: 0; bottom: -2.6vh; height: 2.6vh; background: #C98B52;
+      border-bottom: .7vh solid #A86F3D; box-shadow: 0 0 0 .3vh var(--ink); border-radius: .6vh; }
+    #pots::after { content: ''; position: absolute; left: 4%; right: 4%; top: 100%; height: 15.4vh; margin-top: 2.6vh; /* 2 ink-outlined legs */
+      background: linear-gradient(#A86F3D, #A86F3D) left .3vh top 0 / 1.8vh 100% no-repeat, linear-gradient(var(--ink), var(--ink)) left 0 top 0 / 2.4vh 100% no-repeat,
+        linear-gradient(#A86F3D, #A86F3D) right .3vh top 0 / 1.8vh 100% no-repeat, linear-gradient(var(--ink), var(--ink)) right 0 top 0 / 2.4vh 100% no-repeat; }
+    /* ROAST-2 C4 and C5: no card; each pot stands on the floor (its own ground shadow), bigger; the box is the padded hit area */
+    .pot { width: 17vw; margin: 0 .6vw; padding: 2vh .6vw 0; cursor: pointer; }
+    #pots .cell { background: none; box-shadow: none; } /* beats theme.css's card states: the pots have no card */
+    #pots .cell.cell-reveal::after { display: none; } /* the gold sparkles are a hue too */
+    #pots .cell.cell-incorrect { transform: rotate(-4deg) scale(.88); filter: drop-shadow(-.6vmin .6vmin 0 rgba(43, 58, 85, .35)); } /* AS4: knocked over on the shelf, a cast shadow (a pot has no card to darken; its paint is the answer) */
+    .pot svg { position: relative; display: block; width: 100%; height: 18.3vw; transform-origin: 50% 100%; overflow: visible; } /* 1.16 x its width; over its shadow */ /* 1.24 x its width; bobs from the base */
+    /* ROAST-3 C7: the ground shadow on the box, so nothing that moves the drawing lifts it off the table */
+    #pots .cell::before, #pots .cell.cell-reveal::before, #pots .cell.cell-correct::before {
+      content: ''; position: absolute; top: auto; left: 12%; right: 12%; bottom: -1.2vh; height: 2.6vh; border: 0; border-radius: 50%;
+      box-shadow: none; animation: none; pointer-events: none; z-index: auto; background: radial-gradient(ellipse, rgba(60,30,10,.28), transparent 70%); }
+    /* ROAST-3 C2: object-shaped feedback: the pot's own outline traced behind it, a floor halo, the badge on the rim */
+    .pot .edge, .pot .trace { display: none; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    #pots .cell-reveal .edge, #pots .cell-correct .edge { display: inline; stroke: currentColor; stroke-width: 12; }
+    #pots .cell-reveal .trace { display: inline; stroke: #fff; stroke-width: 9; }
+    #pots .cell-correct .trace { display: inline; stroke: var(--correct); stroke-width: 9; }
+    #pots .cell.cell-reveal::before { left: -4%; right: -4%; height: 5vh; bottom: -2.4vh; background: radial-gradient(ellipse, rgba(255,255,255,.95), rgba(255,255,255,0) 70%); }
+    #pots .cell.cell-correct::after { top: 18%; left: auto; right: -2.5vmin; } /* the check sits on the rim */
+
+    @keyframes pop { from { transform: scale(.3); } 70% { transform: scale(1.18); } }
+
+    @media (orientation: portrait) {
+      #wheel { width: 64vw; height: 64vw; max-width: none; margin-bottom: calc(6.2vw + 1vh); } /* the stand still ends on the floor */
+      body.pots #pots { flex-wrap: wrap; width: 64vw; }
+      .pot { width: 28vw; margin: 1.5vh 2vw; }
+      .pot svg { height: 30.2vw; }
+    }
+  </style>
+</head>
+<body>
+  <div id="character-container"><div class="stage">
+    <img id="character-image" src="../../images/monster.png" alt="">
+    <div id="bubble"><i></i><i></i><i></i></div>
+  </div></div>
+  <div id="game-container">
+    <svg id="wheel" viewBox="0 0 100 100"></svg>
+    <div id="pots"></div>
+  </div>
+    <script src="../../web-bridge.js?v=1"></script>
+  <script src="bundle.js?v=13"></script>
+</body>
+</html>
