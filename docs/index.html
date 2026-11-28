@@ -454,6 +454,16 @@ html.ask body { padding-bottom: 100px; } /* the end of the page can scroll clear
 @media (max-width: 360px) { .consent { font-size: 14px; padding: 12px 14px; } }
 @keyframes consent-in { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) { html.ask .consent { animation-name: consent-fade; } @keyframes consent-fade { from { opacity: 0; } } }
+</style><style>
+.crumbs { margin: 0 0 20px; font-size: 15px; color: #45526B; } .crumbs a { color: inherit; } .crumbs span[aria-hidden] { margin: 0 6px; }
+.doc h3 { font: 600 21px/1.3 'Fredoka', system-ui, sans-serif; margin: 26px 0 6px; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 40px 0; } .cta-row p { margin: 0; font-weight: 600; }
+.doc .badge { display: block; margin-inline-start: -14px; } .doc .badge img { display: block; height: 76px; width: auto; }
+.guide-list, .doc .guide-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 20px; } .doc .guide-list li { max-width: none; margin: 0; }
+#guides .guide-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); } /* the home block: 3 columns on a desktop */
+.guide-list a { display: block; padding: 18px 22px; border-radius: 20px; background: #fff; box-shadow: 0 5px 0 #EBDCC4; text-decoration: none; }
+.guide-list b { display: block; font: 600 20px/1.3 'Fredoka', system-ui, sans-serif; text-wrap: balance; } .guide-list a > span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.5; color: #45526B; }
+.guide-list a:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 </style></head>
 <body>
 <a class="skip-link" href="#main" data-t="skip">Skip to content</a>
@@ -635,6 +645,13 @@ html.ask body { padding-bottom: 100px; } /* the end of the page can scroll clear
     </div>
   </section>
 
+  <section class="block-s s-faq" id="guides">
+    <div class="wrap">
+      <h2>Guides for parents</h2>
+      <ul class="guide-list"><li><a href="/guides/youtube-kids-language-filter/"><b>YouTube Kids language filter: how to keep videos in one language</b><span>How to keep your child&#x27;s YouTube and YouTube Kids videos in one or two languages: playlists, channels, watching together and the PlayAndThen filter.</span></a></li><li><a href="/guides/youtube-screen-time/"><b>How to limit YouTube for kids 3 to 7</b><span>How to make YouTube time shorter and more useful for kids aged 3 to 7: watch together, pick videos first, set a stopping point and end it calmly.</span></a></li><li><a href="/guides/first-grade-prep/"><b>Getting ready for first grade: short games at home</b><span>First grade readiness at home: short games for letter sounds, rhymes, counting, pencil grip, scissors, two-step instructions and packing a bag.</span></a></li><li><a href="/guides/kindergarten-prep/"><b>Kindergarten readiness at home: what to practice with a 3 to 5 year old</b><span>Preparing for kindergarten at home: routines, short goodbyes, dressing, the toilet, one-step instructions, taking turns, counting and colors.</span></a></li><li><a href="/guides/logical-thinking/"><b>Logic games for kids 3 to 7, using what you already have</b><span>Logic games for preschoolers and kids up to 7 with laundry, spoons, blocks and cards: sorting, patterns, order, memory and puzzles, easier or harder.</span></a></li></ul>
+    </div>
+  </section>
+
   <section class="block-s s-faq" id="faq">
     <div class="wrap">
       <h2>Questions parents ask</h2>
@@ -673,7 +690,7 @@ html.ask body { padding-bottom: 100px; } /* the end of the page can scroll clear
       <p data-t="by">PlayAndThen, by Anna</p>
       <p><span data-t="contact">Contact:</span> <a href="mailto:mishaannatech@gmail.com">mishaannatech@gmail.com</a></p>
       <p><a href="https://playandthen.com/privacy-policy.html" data-t="policy2">Privacy policy</a></p>
-      <p><a href="https://playandthen.com/accessibility/">Accessibility statement</a></p>
+      <p><a href="https://playandthen.com/guides/">Guides for parents</a></p><p><a href="https://playandthen.com/accessibility/">Accessibility statement</a></p>
       <p class="lang-he"><a class="lang-sw" href="he/" hreflang="he" lang="he">עברית</a></p>
       <p class="eu-only"><button type="button" class="cookie-set">Cookie settings</button></p>
     </div>

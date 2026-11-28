@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class=""><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+  /* W-4: Google Analytics 4 with Consent Mode v2. Europe (by time zone): analytics denied, nothing loads until Accept in the
+     bar. Elsewhere: granted, gtag.js loads at once, async. Ad storage is always denied (no ads features). The only memory of
+     the choice is GA's own _ga cookie (set only after consent); we add no cookie or storage of our own. */
+  window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); }
+  (function () {
+    if (window.ptGo) return; /* D50: this page is leaving for /he/ */
+    var d = document.documentElement, tz = '', on = false;
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var eu = /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik)|Asia\/(Nicosia|Famagusta)|Arctic\/Longyearbyen)/.test(tz), ok = !eu || /(^|; )_ga=/.test(document.cookie);
+    gtag('consent', 'default', { analytics_storage: ok ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('set', 'ads_data_redaction', true);
+    function load() {
+      if (on) return; on = true; gtag('js', new Date()); gtag('config', 'G-PFPT3CS9RD', { allow_google_signals: false, allow_ad_personalization_signals: false });
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-PFPT3CS9RD'; document.head.appendChild(s);
+    }
+    function choose(yes) {
+      gtag('consent', 'update', { analytics_storage: yes ? 'granted' : 'denied' });
+      if (yes) load(); else { on = false; document.cookie.split('; ').forEach(function (c) { var n = c.split('=')[0];
+        if (/^_ga/.test(n)) [location.hostname, ''].forEach(function (m) { document.cookie = n + '=; Max-Age=0; path=/' + (m ? '; domain=' + m : ''); }); }); }
+      d.className = d.className.replace(/ ask\b/g, '');
+    }
+    if (eu) d.className += ok ? ' eu' : ' eu ask';
+    if (ok) load();
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('a, button'); if (!t) return;
+      var c = t.getAttribute('data-consent'); if (c) return choose(c === 'yes');
+      if (t.classList.contains('cookie-set')) return void (d.className += ' ask');
+      if (!on) return;
+      var pos = t.closest('header') ? 'top' : t.closest('footer') ? 'footer' : (t.closest('section[id]') || {}).id || 'page';
+      if (/^https:\/\/play\.google\.com\//.test(t.href)) gtag('event', 'play_store_click', { page_language: d.lang, position: pos });
+      else if (t.classList.contains('lang-sw')) gtag('event', 'lang_switch', { from_language: d.lang, to_language: t.getAttribute('hreflang'), position: pos });
+    });
+  })();
+</script>
+<title>יוטיוב קידס בעברית: איך לסנן סרטונים לפי שפה</title><meta name="description" content="איך לשמור את הסרטונים של הילד בעברית, או בשתי שפות שבחרתם, ב-YouTube וב-YouTube Kids: פלייליסטים, ערוצים, צפייה משותפת וסינון השפה של PlayAndThen.">
+<link rel="canonical" href="https://playandthen.com/he/guides/youtube-kids-language-filter/"><link rel="alternate" hreflang="en" href="https://playandthen.com/guides/youtube-kids-language-filter/"><link rel="alternate" hreflang="he" href="https://playandthen.com/he/guides/youtube-kids-language-filter/"><link rel="alternate" hreflang="x-default" href="https://playandthen.com/guides/youtube-kids-language-filter/">
+<meta property="og:type" content="article"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="PlayAndThen">
+<meta property="og:url" content="https://playandthen.com/he/guides/youtube-kids-language-filter/"><meta property="og:title" content="יוטיוב קידס בעברית: איך לסנן סרטונים לפי שפה"><meta property="og:description" content="איך לשמור את הסרטונים של הילד בעברית, או בשתי שפות שבחרתם, ב-YouTube וב-YouTube Kids: פלייליסטים, ערוצים, צפייה משותפת וסינון השפה של PlayAndThen."><meta property="og:image" content="https://playandthen.com/landing/og-he.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="יוטיוב קידס בעברית: איך לסנן סרטונים לפי שפה"><meta name="twitter:description" content="איך לשמור את הסרטונים של הילד בעברית, או בשתי שפות שבחרתם, ב-YouTube וב-YouTube Kids: פלייליסטים, ערוצים, צפייה משותפת וסינון השפה של PlayAndThen."><meta name="twitter:image" content="https://playandthen.com/landing/og-he.jpg">
+<meta name="theme-color" content="#FFD39E"><link rel="icon" type="image/png" sizes="32x32" href="/landing/favicon-32.png"><link rel="apple-touch-icon" href="/landing/icon-180.png">
+<link rel="preload" href="/landing/fredoka-600.woff2" as="font" type="font/woff2" crossorigin><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "יוטיוב קידס בעברית: סינון שפה לסרטונים של הילדים", "description": "איך לשמור את הסרטונים של הילד בעברית, או בשתי שפות שבחרתם, ב-YouTube וב-YouTube Kids: פלייליסטים, ערוצים, צפייה משותפת וסינון השפה של PlayAndThen.", "inLanguage": "he", "url": "https://playandthen.com/he/guides/youtube-kids-language-filter/", "mainEntityOfPage": "https://playandthen.com/he/guides/youtube-kids-language-filter/", "image": "https://playandthen.com/landing/og-he.jpg", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Person", "name": "Anna"}, "publisher": {"@type": "Organization", "name": "PlayAndThen", "logo": {"@type": "ImageObject", "url": "https://playandthen.com/landing/icon-180.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://playandthen.com/he/"}, {"@type": "ListItem", "position": 2, "name": "מדריכים", "item": "https://playandthen.com/he/guides/"}, {"@type": "ListItem", "position": 3, "name": "יוטיוב קידס בעברית: סינון שפה לסרטונים של הילדים", "item": "https://playandthen.com/he/guides/youtube-kids-language-filter/"}]}</script><style>
+@font-face { font-family: 'Fredoka'; font-weight: 600; font-display: swap; src: url(/landing/fredoka-600.woff2) format('woff2'); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: #2B3A55; background: #FFF4E0; font: 400 18px/1.7 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Hebrew', Arial, sans-serif; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid #2B3A55; outline-offset: 4px; border-radius: 10px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+.site-top { background: linear-gradient(180deg, #FFD39E 0%, #FFE6C4 100%); padding-bottom: 22px; }
+.top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding-top: 22px; }
+.brand { display: flex; align-items: center; gap: 12px; font: 600 26px/1 'Fredoka', system-ui, sans-serif; text-decoration: none; }
+.brand img { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 3px #fff; }
+.skip-link { position: absolute; z-index: 20; top: -60px; inset-inline-start: 12px; padding: 10px 16px; border-radius: 12px; background: #2B3A55; color: #fff; font-weight: 600; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+.doc { max-width: 760px; margin: 0 auto; padding: 48px 28px 80px; }
+.doc h1 { font: 600 46px/1.08 'Fredoka', system-ui, sans-serif; margin: 0 0 12px; text-wrap: balance; }
+.doc h2 { font: 600 28px/1.2 'Fredoka', system-ui, sans-serif; margin: 44px 0 10px; text-wrap: balance; }
+.doc .meta { margin-top: 0; color: #45526B; font-size: 16px; }
+.doc ul { padding-inline-start: 22px; } .doc li { margin: 8px 0; } .doc p, .doc li { max-width: 32em; } /* about 68 characters a line */ .nw { white-space: nowrap; }
+footer { background: #2B3A55; color: #DCE3F0; padding: 40px 0 46px; font-size: 16px; }
+footer a { color: #fff; display: inline-block; min-height: 24px; padding-block: 3px; }
+footer .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; } footer p { margin: 0; }
+footer .legal { margin-top: 18px; font-size: 14px; color: #B3BDD0; }
+@media (max-width: 600px) { .wrap, .doc { padding-inline: 20px; } .doc { padding-top: 32px; } .doc h1 { font-size: 36px; } .doc h2 { font-size: 24px; } footer .cols { flex-direction: column; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+</style><script>try { var a11y = JSON.parse(sessionStorage.getItem('a11y') || '{}'); for (var k in a11y) if (k !== 't' && a11y[k]) document.documentElement.className += ' am-' + k; } catch (e) {}</script><style>
+.top .lang-sw { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 2px rgba(43, 58, 85, .16); font: 600 17px/1 'Fredoka', system-ui, sans-serif; text-decoration: none; transition: transform 160ms var(--ease-out); }
+.top .lang-sw:active { transform: scale(.97); }
+@media (hover: hover) { .top .lang-sw:hover { background: #fff; } }
+footer a:focus-visible { outline-color: #fff; } /* the ink ring was invisible on the ink footer */
+@media (min-width: 601px) { footer .cols { align-items: baseline; } } /* in a row, the plain item sat 3 px above the links */
+html:not(.hl) .lang-he { display: none; }
+@media (max-width: 420px) { /* the brand, the pill and the menu side by side on phones (the brand alone needs 213 px) */
+  html.hl .brand, html[lang="he"] .brand { font-size: 22px; gap: 8px; } .top .lang-sw { padding: 0 12px; } }
+</style><style>
+.top-end { display: flex; align-items: center; gap: 8px; }
+html { overflow-wrap: break-word; } a[href^="mailto:"] { overflow-wrap: anywhere; } /* a long email address wraps instead of pushing the page sideways (footer links are inline-block) */
+@media (max-width: 374px) { html.hl .brand img, html[lang="he"] .brand img { display: none; } } /* brand, language and menu side by side at 320 px */
+.am { position: relative; display: flex; }
+.am-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #2B3A55; color: #fff; cursor: pointer; transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
+.am-btn:active { transform: scale(.97); }
+.am-btn svg { width: 28px; height: 28px; }
+.am-panel { position: absolute; z-index: 60; top: calc(100% + 8px); inset-inline-end: 0; width: 320px; max-width: calc(100vw - 24px); padding: 14px; border-radius: 20px; background: #fff; color: #2B3A55; box-shadow: 0 12px 32px rgba(43, 58, 85, .25), inset 0 0 0 2px rgba(43, 58, 85, .1); font: 400 16px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; text-align: start; }
+.am-panel[hidden] { display: none; }
+.am-panel .am-title { margin: 0 0 10px; font: 600 18px/1.2 'Fredoka', system-ui, sans-serif; }
+.am-panel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.am-panel li.wide { grid-column: 1 / -1; }
+.am-panel button { width: 100%; min-height: 44px; padding: 6px 10px; border: 2px solid rgba(43, 58, 85, .25); border-radius: 12px; background: #fff; color: #2B3A55; font: 600 15px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; text-align: start; cursor: pointer; }
+.am-panel button[aria-pressed="true"] { background: #2B3A55; border-color: #2B3A55; color: #fff; }
+.am-panel .am-size { margin: 8px 0 0; font-size: 14px; }
+.am-panel a { display: inline-block; margin-top: 8px; color: #2B3A55; font-weight: 600; }
+.am-btn:focus-visible, .am-panel button:focus-visible, .am-panel a:focus-visible { outline: 3px solid #2B3A55; outline-offset: 2px; }
+.am-btn:focus-visible { outline-offset: 3px; }
+html.am-c, html.am-c body { background: #000 !important; }
+html.am-c body *:not(svg *) { background-color: transparent !important; background-image: none !important; color: #fff !important; border-color: #fff !important; box-shadow: none !important; text-shadow: none !important; } /* transparent, so no box paints over text */
+html.am-c .am-btn, html.am-c .am-panel { outline: 2px solid #fff; background-color: #000 !important; }
+html.am-c a, html.am-c a * { color: #FFE14D !important; }
+html.am-c :focus-visible { outline-color: #FFE14D !important; }
+html.am-c .am-panel button[aria-pressed="true"] { background: #FFE14D !important; color: #000 !important; }
+html.am-l a { text-decoration: underline !important; text-decoration-thickness: 2px !important; outline: 2px solid currentColor; outline-offset: 2px; }
+html.am-f body, html.am-f body *:not(svg *):not(.brand) { font-family: Arial, Helvetica, sans-serif !important; letter-spacing: .01em; }
+html.am-s *, html.am-s *::before, html.am-s *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.am-g { filter: grayscale(1); }
+@media (max-width: 420px) { .am { position: static; } .am-panel { inset-inline: 12px; width: auto; max-width: none; } } /* phones: the panel spans the top bar, 12 px from each edge */
+@media (max-width: 360px) { .am-panel button { padding: 6px 8px; font-size: 14px; } } /* each label on one line at 320 px */
+html.am-t .nw { white-space: normal; } /* enlarged text: the kept-together phrases may wrap rather than overflow */
+</style><style>
+.consent { display: none; position: fixed; z-index: 50; left: 12px; right: 12px; bottom: 12px; max-width: 660px; margin: 0 auto; padding: 14px 14px 14px 20px; border-radius: 20px; background: #fff; color: #2B3A55; box-shadow: 0 12px 32px rgba(43, 58, 85, .22), inset 0 0 0 2px rgba(43, 58, 85, .1); font: 400 15px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+html.ask .consent { display: flex; animation: consent-in 300ms cubic-bezier(.23, 1, .32, 1) both; }
+.consent p { margin: 0; flex: 1 1 300px; } .consent a { color: inherit; font-weight: 600; }
+.consent div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-inline-start: auto; } /* Accept and Decline the same size */
+.consent button { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid #2B3A55; background: #fff; color: #2B3A55; font: 600 16px/1 'Fredoka', system-ui, sans-serif; white-space: nowrap; cursor: pointer; transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
+.consent button[data-consent="yes"] { background: #2B3A55; color: #fff; }
+.consent button:active { transform: scale(.97); }
+.consent button:focus-visible, .consent a:focus-visible { outline: 3px solid #2B3A55; outline-offset: 3px; }
+.cookie-set { background: none; border: 0; padding: 3px 0; min-height: 24px; color: #fff; font: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; cursor: pointer; } /* as the other footer links */
+html:not(.eu) .eu-only { display: none; }
+html.ask body { padding-bottom: 100px; } /* the end of the page can scroll clear of the bar */
+.consent span[lang] { display: block; margin-top: 6px; }
+@media (max-width: 480px) { .consent div { width: 100%; } html.ask body { padding-bottom: 160px; } .consent.two div { grid-template-columns: 1fr; } } /* the 404's two-language labels stack */
+@media (max-width: 360px) { .consent { font-size: 14px; padding: 12px 14px; } }
+@keyframes consent-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { html.ask .consent { animation-name: consent-fade; } @keyframes consent-fade { from { opacity: 0; } } }
+</style><style>
+.crumbs { margin: 0 0 20px; font-size: 15px; color: #45526B; } .crumbs a { color: inherit; } .crumbs span[aria-hidden] { margin: 0 6px; }
+.doc h3 { font: 600 21px/1.3 'Fredoka', system-ui, sans-serif; margin: 26px 0 6px; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 40px 0; } .cta-row p { margin: 0; font-weight: 600; }
+.doc .badge { display: block; margin-inline-start: -14px; } .doc .badge img { display: block; height: 76px; width: auto; }
+.guide-list, .doc .guide-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 20px; } .doc .guide-list li { max-width: none; margin: 0; }
+#guides .guide-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); } /* the home block: 3 columns on a desktop */
+.guide-list a { display: block; padding: 18px 22px; border-radius: 20px; background: #fff; box-shadow: 0 5px 0 #EBDCC4; text-decoration: none; }
+.guide-list b { display: block; font: 600 20px/1.3 'Fredoka', system-ui, sans-serif; text-wrap: balance; } .guide-list a > span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.5; color: #45526B; }
+.guide-list a:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+</style></head>
+<body>
+<a class="skip-link" href="#main">דילוג לתוכן</a>
+<header class="site-top"><div class="wrap top"><a class="brand" href="https://playandthen.com/he/"><img src="/landing/icon-180.png" alt="" width="44" height="44">PlayAndThen</a><div class="top-end"><a class="lang-sw" href="https://playandthen.com/guides/youtube-kids-language-filter/" hreflang="en" lang="en">English</a><div class="am"><button type="button" class="am-btn" aria-expanded="false" aria-controls="am-panel" aria-label="תפריט נגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6M8.6 21 12 14.6l3.4 6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="am-panel" id="am-panel" hidden><p class="am-title">נגישות</p><ul><li><button type="button" data-size="1">הגדלת טקסט</button></li><li><button type="button" data-size="-1">הקטנת טקסט</button></li><li><button type="button" data-a11y="c" aria-pressed="false">ניגודיות גבוהה</button></li><li><button type="button" data-a11y="l" aria-pressed="false">הדגשת קישורים</button></li><li><button type="button" data-a11y="f" aria-pressed="false">גופן קריא</button></li><li><button type="button" data-a11y="s" aria-pressed="false">עצירת אנימציות</button></li><li><button type="button" data-a11y="g" aria-pressed="false">גווני אפור</button></li><li><button type="button" data-reset>איפוס</button></li></ul><p class="am-size" aria-live="polite" data-label="גודל הטקסט"></p><a href="/he/accessibility/">הצהרת נגישות</a></div></div></div></div></header>
+<main id="main" class="doc"><nav class="crumbs" aria-label="פירורי לחם"><a href="/he/">דף הבית</a> <span aria-hidden="true">/</span> <a href="/he/guides/">מדריכים</a> <span aria-hidden="true">/</span> <span aria-current="page">יוטיוב קידס בעברית: סינון שפה לסרטונים של הילדים</span></nav><h1>יוטיוב קידס בעברית: סינון שפה לסרטונים של הילדים</h1>
+<p>בבית אתם מדברים עברית, ואולי גם אנגלית או רוסית. הילד פותח את YouTube Kids, ואחרי כמה סרטונים הוא כבר רואה סרטון בשפה שאף אחד בבית לא מדבר. הרבה הורים רוצים יוטיוב קידס בעברית, כלומר שהסרטונים יהיו בעברית או בשתי שפות שהם בחרו, אבל לא מוצאים הגדרה שעושה את זה.</p>
+<p>במדריך הזה תמצאו מה אפשר לעשות כבר היום, בבית, בלי להתקין שום דבר. בסוף יש הסבר קצר על סינון השפה של PlayAndThen.</p>
+<h2>מה אפשר להגדיר <span class="nw">ב-YouTube Kids</span></h2>
+<p><span class="nw">ב-YouTube Kids</span> אתם יכולים להגדיר את שפת האפליקציה ולבחור תוכן מאושר. בפורום העזרה של YouTube Kids הורים שואלים איך להשאיר את הסרטונים בשפה אחת, אבל בשרשורים שם לא מופיעה הגדרה שעושה את זה. לכן כדאי שתשתמשו במה שיש ותשלימו את השאר בבית.</p>
+<ul>
+<li>בחרו בהגדרות האפליקציה את השפה שאתם מדברים בבית.</li>
+<li>אם אתם בוחרים תוכן מאושר, אשרו רק תוכן בשפות שאתם רוצים. זה לוקח קצת זמן בהתחלה, אבל ככה אתם מחליטים מה נכנס.</li>
+<li>לפני שאתם מאשרים תוכן, הקשיבו לכמה שניות ממנו. לפעמים השם בעברית, אבל מדברים בשפה אחרת.</li>
+</ul>
+<h2>סרטים מצוירים בעברית: פלייליסטים וערוצים</h2>
+<p><strong>פלייליסט.</strong> שבו פעם אחת, בלי הילד, לעשרים דקות בערך. חפשו <span class="nw">ב-YouTube</span> באותיות עבריות, למשל &quot;סרטים מצוירים בעברית&quot;, או שם של סדרה שהילד אוהב ואחריו המילה &quot;בעברית&quot;. פתחו כל סרטון והקשיבו לדקה הראשונה. אם השפה והתוכן מתאימים, שמרו אותו בפלייליסט. תנו לפלייליסט שם פשוט, כמו &quot;עברית&quot;. אם אתם מאשרים שתי שפות, הכינו פלייליסט נפרד לכל שפה.</p>
+<p>אספו מספיק סרטונים לפעם אחת, ושמרו עוד כמה בצד. פעם בשבוע הוסיפו שניים או שלושה סרטונים חדשים, כדי שלא יימאס לילד והוא לא יתחיל לחפש לבד. לפני שאתם נותנים לו את הטלפון או הטאבלט, הפעילו בעצמכם את הסרטון הראשון בפלייליסט.</p>
+<p><strong>ערוצים.</strong> הירשמו לכמה ערוצים שמעלים סרטונים בשפה שבחרתם. ככה תהיה לכם רשימה קצרה להתחיל ממנה כשתחפשו משהו חדש. לפני שאתם נרשמים, גללו בין הסרטונים האחרונים של הערוץ. יש ערוצים שמעלים את אותה סדרה בכמה שפות, ואז תצטרכו לבחור בכל פעם את הגרסה הנכונה.</p>
+<p>אם אתם לא יודעים מאיפה להתחיל, אפשר לשאול בקבוצת ההורים של הגן באילו ערוצים בעברית הילדים שלהם צופים.</p>
+<h2>בבית: צפייה משותפת וחלוקה לפי שפה</h2>
+<p><strong>צפו יחד.</strong> שבו ליד הילד וצפו איתו בסרטון אחד או שניים. עצרו באמצע ושאלו אותו בעברית מה קרה עכשיו ומה לדעתו יקרה. תארו בעברית את מה שרואים על המסך, למשל &quot;הנה כבאית&quot; או &quot;הדובי עצוב&quot;. בסוף הסרטון בקשו ממנו לספר לסבתא או לאבא מה היה בו. גם אם הסרטון באנגלית, אפשר לדבר עליו בעברית.</p>
+<p>האקדמיה האמריקאית לרפואת ילדים מציעה לילדים בני 2 עד 5 כשעה ביום של תוכניות איכותיות, ורצוי שהורה יצפה איתם. כשאתם יושבים לידו, אתם גם שמים לב מתי השפה מתחלפת.</p>
+<p><strong>כשהילד בוחר סרטון בשפה אחרת.</strong> אל תעשו מזה ריב. תגידו בשקט: &quot;זה באנגלית, והיום יום עברית&quot;, ותנו לו לבחור בין שני סרטונים מהפלייליסט.</p>
+<p><strong>חלוקה לפי ימים או שעות.</strong> אם אתם מאשרים שתי שפות, תנו לכל שפה זמן משלה. למשל, עברית בבוקר ואנגלית אחרי הגן. אפשר גם להשתמש בשפה של הגן בימי חול ובשפה של סבא וסבתא בסוף השבוע. אם אתם מדברים בשפות שונות, כל אחד מכם יכול לשבת עם הילד ולצפות איתו בסרטונים בשפה שלו.</p>
+<p>כתבו את החלוקה על פתק ושימו אותו במקום שהילד יכול לראות. ציירו ליד כל שפה סימן קבוע, למשל עיגול כחול לעברית ומשולש אדום לאנגלית. ככה גם ילד שעוד לא קורא יבין איזה יום היום. ביום עברית הפעילו את הפלייליסט &quot;עברית&quot;.</p>
+<h2>איך PlayAndThen עוזרת (Pro)</h2>
+<p>PlayAndThen היא אפליקציה לאנדרואיד לילדים בני 3 עד 7, שעובדת עם YouTube ועם YouTube Kids. כשהילד שלכם צופה, מופיע מעל הסרטון משחק למידה קצר שנמשך בערך דקה. אחר כך הסרטון ממשיך. במנוי Pro יש גם סינון שפה.</p>
+<p>אתם בוחרים באילו שפות הילד יכול לצפות. אפשר לאשר יותר משפה אחת, למשל עברית ואנגלית. האפליקציה מדלגת על סרטונים בשפות אחרות. אם היא מדלגת על כמה סרטונים בזמן קצר, היא יכולה לפתוח חיפוש שהגדרתם מראש, למשל &quot;סרטים מצוירים בעברית&quot;. האפליקציה בודקת בטלפון את שפת הכותרת ושולחת <span class="nw">ל-Google</span> רק את השפה שזוהתה, בלי הכותרת.</p>
+<p>כדי להגיע להגדרות, תצטרכו לעבור את נעילת ההורים. Pro הוא מנוי דרך Google Play. האפליקציה עובדת רק בטלפונים ובטאבלטים עם אנדרואיד, ולא באייפון. <span class="nw">ל-PlayAndThen</span> אין קשר רשמי <span class="nw">ל-YouTube</span> או <span class="nw">ל-Google.</span></p>
+<h2>שאלות נפוצות</h2>
+<p><strong>אפשר לסנן שפה ביוטיוב קידס עצמה?</strong>
+אפשר להגדיר את שפת האפליקציה ולבחור תוכן מאושר. בפורום העזרה של YouTube Kids הורים שואלים איך להשאיר את הסרטונים בשפה אחת, ובשרשורים אין הגדרה שעושה את זה. בלי אפליקציה נוספת, אשרו בעצמכם רק תוכן בשפה שלכם, והכינו פלייליסטים.</p>
+<p><strong>אפשר לאשר גם עברית וגם אנגלית?</strong>
+בלי האפליקציה, הכינו פלייליסט לכל שפה והחליפו ביניהם לפי ימים או שעות. ב־PlayAndThen Pro תוכלו לאשר בסינון השפות יותר משפה אחת, למשל עברית ואנגלית. האפליקציה תדלג על סרטונים בכל שפה אחרת.</p>
+<p><strong>PlayAndThen שולחת את שמות הסרטונים שהילד רואה?</strong>
+לא. כותרות הסרטונים ומה שמופיע על המסך מעובדים בטלפון ולא נאספים. בסינון השפה נשלחת <span class="nw">ל-Google</span> רק השפה שזוהתה, ולא הכותרת.</p>
+<div class="cta-row"><p>PlayAndThen לאנדרואיד: להורדה <span class="nw">ב-Google Play</span></p><a class="badge play" href="https://play.google.com/store/apps/details?id=com.ptitsyn.playandthen&amp;hl=iw"><img src="/landing/google-play-badge-iw.png" alt="כעת ב-Google Play" width="646" height="250" loading="lazy"></a></div>
+<h2>מדריכים נוספים</h2><ul class="guide-list"><li><a href="/he/guides/youtube-screen-time/"><b>איך להגביל יוטיוב לילדים בגיל 3 עד 7: מדריך מעשי להורים</b><span>איך לצפות יחד, לבחור סרטונים מראש, לקבוע שגרה ונקודת עצירה ולסיים את זמן המסך בלי ריב. טיפים מעשיים להורים לילדים בגיל 3 עד 7.</span></a></li><li><a href="/he/guides/first-grade-prep/"><b>הכנה לכיתה א: משחקים קצרים בבית לשנת גן חובה</b><span>רעיונות להכנה לכיתה א בבית: צלילים וחרוזים, ספירה, אחיזת עיפרון, הוראה בשני שלבים ואריזת תיק. כמה דקות ביום, בלי ציוד מיוחד.</span></a></li><li><a href="/he/guides/kindergarten-prep/"><b>הכנה לגן בבית: מה אפשר לתרגל עם ילדים בני 3 עד 5</b><span>הכנה לגן בבית, בלי ציוד מיוחד: שגרת בוקר ופרידה קצרה, להתלבש ולאכול לבד, להקשיב להוראה אחת, לחכות לתור, וספירה וצבעים בתוך היום.</span></a></li><li><a href="/he/guides/logical-thinking/"><b>משחקי חשיבה לילדים בגילאי 3 עד 7, עם מה שיש בבית</b><span>משחקי חשיבה לילדים בגילאי 3 עד 7 עם חפצים מהבית: מיון, דפוסים, סידור לפי גודל, משחקי זיכרון ופאזלים, ואיך להקל או להקשות בכל משחק.</span></a></li></ul>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <p>PlayAndThen, מאת אנה</p>
+      <p><span>יצירת קשר:</span> <a href="mailto:mishaannatech@gmail.com">mishaannatech@gmail.com</a></p>
+      <p><a href="https://playandthen.com/privacy-policy.html">מדיניות פרטיות</a></p>
+      <p><a href="https://playandthen.com/he/guides/">מדריכים להורים</a></p>
+      <p><a href="https://playandthen.com/he/accessibility/">הצהרת נגישות</a></p>
+      <p><a class="lang-sw" href="https://playandthen.com/guides/youtube-kids-language-filter/" hreflang="en" lang="en">English</a></p>
+      <p class="eu-only"><button type="button" class="cookie-set">הגדרות עוגיות</button></p>
+    </div>
+    <p class="legal">Google Play והלוגו של Google Play הם סימנים מסחריים של Google LLC. YouTube <span class="nw">ו-YouTube Kids</span> הם סימנים מסחריים של Google LLC. PlayAndThen אינו קשור <span class="nw">ל-Google</span>.</p>
+  </div>
+</footer>
+<script>
+  (function () { /* W-6: the accessibility menu; its settings stay in sessionStorage (this tab only) */
+    var d = document.documentElement, btn = document.querySelector('.am-btn'), panel = document.getElementById('am-panel'), st = {};
+    if (!btn || !panel) return;
+    try { st = JSON.parse(sessionStorage.getItem('a11y') || '{}'); } catch (e) {}
+    var out = panel.querySelector('.am-size');
+    function size(f) { /* text size: every element's own size times f, so px-sized text scales too */
+      d.classList.toggle('am-t', f > 1); var all = document.body.getElementsByTagName('*');
+      for (var i = 0; i < all.length; i++) { var e = all[i]; if (e instanceof SVGElement || e.closest('.top, .skip-link')) continue; /* the top bar (logo, language, this menu) and the skip link keep their size */
+        if (!e.hasAttribute('data-fs')) { if (f === 1) continue; e.setAttribute('data-fs', parseFloat(getComputedStyle(e).fontSize)); }
+        e.style.fontSize = f === 1 ? '' : (+e.getAttribute('data-fs') * f) + 'px'; }
+    }
+    function paint(save) { /* save only on a change: nothing is stored until the menu is used */
+      'clfsg'.split('').forEach(function (k) { d.classList.toggle('am-' + k, !!st[k]); panel.querySelector('[data-a11y="' + k + '"]').setAttribute('aria-pressed', st[k] ? 'true' : 'false'); });
+      size(st.t || 1); out.textContent = out.getAttribute('data-label') + ': ' + Math.round((st.t || 1) * 100) + '%';
+      if (save) try { sessionStorage.setItem('a11y', JSON.stringify(st)); } catch (e) {}
+    }
+    function open(o) { panel.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) panel.querySelector('button').focus(); }
+    btn.addEventListener('click', function () { open(panel.hidden); });
+    panel.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-a11y')) { var k = b.getAttribute('data-a11y'); st[k] = st[k] ? 0 : 1; }
+      else if (b.hasAttribute('data-size')) st.t = Math.max(.9, Math.min(1.5, Math.round(((st.t || 1) + .1 * b.getAttribute('data-size')) * 10) / 10));
+      else if (b.hasAttribute('data-reset')) st = {};
+      paint(true);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!panel.hidden && !e.target.closest('.am')) open(false); });
+    paint(false);
+  })();
+</script>
+<div class="consent" role="region" aria-label="עוגיות"><p>האתר משתמש בעוגיות של Google Analytics כדי לספור ביקורים ולחיצות. <a href="https://playandthen.com/privacy-policy.html#website">מדיניות הפרטיות</a></p><div><button type="button" data-consent="no">לא, תודה</button><button type="button" data-consent="yes">אישור</button></div></div>
+</body></html>
