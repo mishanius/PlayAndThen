@@ -28,7 +28,7 @@
 </head>
 <body>
     <h1>Privacy Policy for PlayAndThen</h1>
-    <p class="updated">Last updated: November 29, 2026</p>
+    <p class="updated">Last updated: November 30, 2026</p>
 
     <h2>Overview</h2>
     <p>PlayAndThen is a parental control app for Android. It helps parents manage screen time on YouTube and YouTube Kids by asking the child to complete a short educational game before or while watching videos. This policy explains what information the app uses, where it goes, and the choices you have.</p>
@@ -39,7 +39,7 @@
             <li>We do <strong>not</strong> ask for or collect names, email addresses, phone numbers, contacts, photos or precise location.</li>
             <li>There is <strong>no account</strong> to create, <strong>no advertising</strong>, and the app does <strong>not</strong> use the Android advertising ID.</li>
             <li>Video titles and screen content read by the Accessibility Service are processed <strong>on your device</strong>. If you turn on the language filter, Google ML Kit sends Google the <strong>detected language</strong> of a title (not the title), with an identifier for this install, for its diagnostics.</li>
-            <li>The app sends crash reports to Google Firebase from the first launch, usage statistics only after you accept the disclosure, gets its settings from Firebase Remote Config, and checks your subscription with RevenueCat and Google Play. These use <strong>random identifiers</strong> for this install: they are not your name, but they are <strong>not anonymous</strong>.</li>
+            <li>The app sends crash reports to Google Firebase from the first launch, usage statistics only after you accept the disclosure, gets its settings from Firebase Remote Config, checks once a day for new games (an anonymous request, see section 3), and checks your subscription with RevenueCat and Google Play. Apart from the game check, these use <strong>random identifiers</strong> for this install: they are not your name, but they are <strong>not anonymous</strong>.</li>
             <li>We do <strong>not</strong> sell your information or use it for advertising.</li>
             <li>This website uses Google Analytics to count visits and clicks. In Europe and the UK it starts only if you accept (see section 8).</li>
         </ul>
@@ -80,13 +80,16 @@
     <h3>Google Firebase Remote Config</h3>
     <p>From the first launch, the app downloads app settings (for example, whether a promotion is active). This uses a random Firebase installation identifier and the app version, and Google may use the IP address to work out the country, for settings that differ by country.</p>
 
+    <h3>Google Firebase Hosting (game updates)</h3>
+    <p>At most once a day, the app asks our server whether there are new games, and downloads any new ones. The server is hosted on Google Firebase Hosting. The request carries no identifier, no account and no information about the child. Google, as the host, receives the device's IP address to deliver the files. We keep no logs of these requests.</p>
+
     <h3>RevenueCat and Google Play Billing</h3>
     <p>If you buy a subscription, Google Play processes the payment. We never see your card or payment details. RevenueCat receives the purchase details from Google Play (product, purchase token, dates and status) and a random user identifier that RevenueCat creates for this install. The app checks the subscription with RevenueCat at every launch, from the first one, so it can confirm and restore your subscription. After a purchase, the RevenueCat library also saves this identifier in Google Block Store on the device, marked for your own Google cloud backup, so the subscription can be restored after an uninstall or on a new device; it is not sent to RevenueCat or to us by Block Store.</p>
 
     <p>Privacy policies of these providers: <a href="https://firebase.google.com/support/privacy">Firebase</a>, <a href="https://policies.google.com/privacy">Google</a> (also for Google Analytics on this website), <a href="https://www.revenuecat.com/privacy">RevenueCat</a>.</p>
 
     <h2>4. Children's privacy</h2>
-    <p>PlayAndThen is set up and controlled by a parent, and the child plays its games on the device. We do not knowingly collect personal information from children: the app asks for no names, accounts or contact details, shows no ads and does not use the advertising ID. The only information sent off the device is what is described above: crash reports, settings and subscription checks, usage statistics after the disclosure is accepted, and the language filter's diagnostics from Google ML Kit, all linked to random identifiers for the install, not to a name, and used to run, improve and fix the app. A parent can ask us to delete this information at any time (see "Contact us").</p>
+    <p>PlayAndThen is set up and controlled by a parent, and the child plays its games on the device. We do not knowingly collect personal information from children: the app asks for no names, accounts or contact details, shows no ads and does not use the advertising ID. The only information sent off the device is what is described above: crash reports, settings and subscription checks, usage statistics after the disclosure is accepted, and the language filter's diagnostics from Google ML Kit, all linked to random identifiers for the install, not to a name, and used to run, improve and fix the app; and the daily check for new games, which carries no identifier. A parent can ask us to delete this information at any time (see "Contact us").</p>
 
     <h2>5. How long we keep information</h2>
     <p>Information on your device is kept until you delete it or uninstall the app. Information held by our service providers is kept only as long as needed for the purposes above and is deleted according to their retention settings.</p>
@@ -100,6 +103,9 @@
         <li>You can delete all on-device data by clearing the app's storage or uninstalling the app.</li>
         <li>You can ask us to delete the statistics linked to your device's random identifiers by contacting us.</li>
     </ul>
+
+    <h3>Your rights (EU and UK)</h3>
+    <p>If you are in the European Union or the United Kingdom, you can ask us for a copy of the information linked to your device's random identifiers, or ask us to delete it, by email to <a href="mailto:mishaannatech@gmail.com">mishaannatech@gmail.com</a>. You also have the right to complain to the data protection authority where you live.</p>
 
     <h2 id="website">8. This website</h2>
     <p>This section is about the website (playandthen.com), not the app. The website uses Google Analytics 4 to count visits and see which links are used.</p>
