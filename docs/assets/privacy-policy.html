@@ -28,18 +28,18 @@
 </head>
 <body>
     <h1>Privacy Policy for PlayAndThen</h1>
-    <p class="updated">Last updated: November 30, 2026</p>
+    <p class="updated">Last updated: December 6, 2026</p>
 
     <h2>Overview</h2>
-    <p>PlayAndThen is a parental control app for Android. It helps parents manage screen time on YouTube and YouTube Kids by asking the child to complete a short educational game before or while watching videos. This policy explains what information the app uses, where it goes, and the choices you have.</p>
+    <p>PlayAndThen is a parental control app for Android; on iPhone and iPad it is the parent's remote control (see PlayAndThen on iPhone and iPad in section 3). With remote control, a parent can also change a child's device's settings from an Android phone, an iPhone or an iPad (see Remote control in section 3). It helps parents manage screen time on YouTube and YouTube Kids by asking the child to complete a short educational game before or while watching videos. This policy explains what information the apps use, where it goes, and the choices you have.</p>
 
     <div class="highlight">
         <h2>In short</h2>
         <ul>
-            <li>We do <strong>not</strong> ask for or collect names, email addresses, phone numbers, contacts, photos or precise location.</li>
-            <li>There is <strong>no account</strong> to create, <strong>no advertising</strong>, and the app does <strong>not</strong> use the Android advertising ID.</li>
+            <li>For each child, the app asks for a first name, the age, boy or girl and a picture from the app's own set, and keeps the child's games' language with them. This profile is kept only on the device and, if Android backup is on, in your own Google backup. It is never sent to us, and remote control sends none of it. We do <strong>not</strong> ask for or collect email addresses, phone numbers, contacts, photos or precise location.</li>
+            <li>There is <strong>no account</strong> to create, <strong>no advertising</strong>, and the app does <strong>not</strong> use the Android advertising ID. If you use remote control, each linked device signs in without an account, with a random ID (see section 3).</li>
             <li>Video titles and screen content read by the Accessibility Service are processed <strong>on your device</strong>. If you turn on the language filter, Google ML Kit sends Google the <strong>detected language</strong> of a title (not the title), with an identifier for this install, for its diagnostics.</li>
-            <li>The app sends crash reports to Google Firebase from the first launch, usage statistics only after you accept the disclosure, gets its settings from Firebase Remote Config, checks once a day for new games (an anonymous request, see section 3), and checks your subscription with RevenueCat and Google Play. Apart from the game check, these use <strong>random identifiers</strong> for this install: they are not your name, but they are <strong>not anonymous</strong>.</li>
+            <li>The app sends crash reports to Google Firebase from the first launch, usage statistics only after you accept the disclosure, gets its settings from Firebase Remote Config, checks once a day for new games (an anonymous request, see section 3), and checks your subscription with RevenueCat and Google Play. Apart from the game check, these use <strong>random identifiers</strong> for this install: they are not your name, but they are <strong>not anonymous</strong>. If you link a parent's phone, the remote settings, the device names you type and random IDs are kept in Google Firebase (see Remote control in section 3).</li>
             <li>We do <strong>not</strong> sell your information or use it for advertising.</li>
             <li>This website uses Google Analytics to count visits and clicks. In Europe and the UK it starts only if you accept (see section 8).</li>
         </ul>
@@ -50,18 +50,20 @@
     <ul>
         <li>read video titles, to detect the language of a video when you turn on the language filter (with Google ML Kit, which runs on the device);</li>
         <li>read the playback state, to know when a video starts and ends and how long it has been watched;</li>
-        <li>find screen elements such as the video player, to pause or skip a video and to show a game.</li>
+        <li>find screen elements such as the video player, to pause a video and press play again after a break, to skip a video and to show a game.</li>
     </ul>
     <p>This information is used only for these purposes, on your device. The titles, playback state and screen elements are not stored by the app, not sent to any server and not shared with anyone. When the language filter is on, Google ML Kit sends Google the languages it identified, a per-installation identifier, device and app information (such as the device model and app version), performance metrics and error codes, for Google's diagnostics and usage analytics. It never sends the title it analyses, and Google does not transfer this data to third parties.</p>
 
     <h2>2. Information stored on your device</h2>
     <ul>
+        <li>Your children's profiles: each child's first name, age, boy or girl, a picture from the app's own set and the games' language, and each child's progress in the course, used to choose the next step and to show you what your child has learned.</li>
         <li>App settings, such as the chosen games, game frequency, allowed video languages and the child's language.</li>
         <li>Game progress and statistics, such as which game stages were answered correctly, used to adapt the games and to show the statistics screen.</li>
         <li>Whether you accepted the accessibility disclosure, your promotion status (kept in encrypted storage), and a cached copy of your subscription status kept by the RevenueCat library.</li>
+        <li>If you use remote control: the linked devices, the remote settings and this device's random ID, so that the settings also apply offline.</li>
     </ul>
-    <p>This data stays on the device. It is deleted when you uninstall the app or clear its storage, except the RevenueCat identifier, which Google Block Store can restore after a purchase (see section 3) (Settings &gt; Apps &gt; PlayAndThen &gt; Storage &gt; Clear storage).</p>
-    <p><strong>Android backup:</strong> the app turns off Android backup and device-to-device transfer, so this data is not copied to your Google account or to a new device.</p>
+    <p>This data stays on the device, apart from the backup below. It is deleted when you uninstall the app or clear its storage (Settings &gt; Apps &gt; PlayAndThen &gt; Storage &gt; Clear storage), except two copies that a new install can restore: the RevenueCat identifier in Google Block Store, after a purchase (see section 3), and, if Android backup is on, the backup below. On a device linked for remote control, its settings are also kept in Google Firebase, and uninstalling does not delete them there (see Remote control in section 3).</p>
+    <p><strong>Backup:</strong> if Android backup is on, your device copies your children's profiles, their course progress and the app's settings to your own Google account's backup, which Google encrypts. PlayAndThen cannot read it, and nothing else is backed up. The same data, and nothing else, goes to a new device when you copy your data to it. When Android restores the app, setup asks for your consent and the permissions again.</p>
 
     <h2>3. Information sent to service providers</h2>
     <p>The app uses the following services. They process information on our behalf and under their own privacy policies.</p>
@@ -72,7 +74,7 @@
         <li>App events: a game was shown or completed (which game, how many rounds, the game trigger mode), a video was skipped, a search redirect happened, the accessibility service was enabled, the disclosure was accepted, and which setting was changed (its name, not its value).</li>
         <li>Information the Firebase SDK collects automatically: a random app-instance identifier, device model, operating system and app version, device language, approximate region (country or city, derived from the IP address), session and engagement information, and in-app purchase and subscription events.</li>
     </ul>
-    <p>Firebase Analytics does not receive video titles, screen content, detected video languages or the advertising ID.</p>
+    <p>Firebase Analytics does not receive video titles, screen content, detected video languages, the names of the app's screens (so nothing about which screen your child is on), the advertising ID or the Android ID.</p>
 
     <h3>Google Firebase Crashlytics</h3>
     <p>From the first launch, if the app crashes, a crash report is sent: technical details of the error, device model, operating system and app version, and a random installation identifier. We use it only to find and fix bugs.</p>
@@ -86,27 +88,121 @@
     <h3>RevenueCat and Google Play Billing</h3>
     <p>If you buy a subscription, Google Play processes the payment. We never see your card or payment details. RevenueCat receives the purchase details from Google Play (product, purchase token, dates and status) and a random user identifier that RevenueCat creates for this install. The app checks the subscription with RevenueCat at every launch, from the first one, so it can confirm and restore your subscription. After a purchase, the RevenueCat library also saves this identifier in Google Block Store on the device, marked for your own Google cloud backup, so the subscription can be restored after an uninstall or on a new device; it is not sent to RevenueCat or to us by Block Store.</p>
 
+    <h3>Remote control (Google Firebase Authentication and Cloud Firestore)</h3>
+    <p>Remote control is off until you link a child's device to a parent's phone. After you link them, the parent's phone saves the settings in Google Firebase. The child's device reads them from there and applies them.</p>
+    <p>What is stored:</p>
+    <ul>
+        <li>A random ID for each phone and tablet that opens remote control.
+            <ul>
+                <li>Firebase Authentication creates it when the device signs in without an account (Firebase calls this anonymous sign-in), so there is no name, email address, phone number or password.</li>
+                <li>Firebase also keeps the dates the ID was created and last used.</li>
+                <li>Like the app's other random IDs, it is not your name, but it is not anonymous either.</li>
+            </ul>
+        </li>
+        <li>A family record: a random family ID; the random ID of each parent's phone in the family, with whether it is an Android phone or an iPhone and when it joined the family; and the date the family was created.</li>
+        <li>For each linked device:
+            <ul>
+                <li>the name you give it (for example, "Living room tablet");</li>
+                <li>whether it is an Android device, an iPhone or an iPad;</li>
+                <li>its remote settings;</li>
+                <li>when it was linked and when it last changed.</li>
+            </ul>
+        </li>
+        <li>The remote settings:
+            <ul>
+                <li>when and how often games appear, for videos and for Reels and Shorts, and how many games a break on a timer holds;</li>
+                <li>the games the device has, and which of them are on;</li>
+                <li>which course is on, if any, and the courses the device has (course ids only);</li>
+                <li>the games' language that new children start with, the language filter and the allowed video languages;</li>
+                <li>a pause, if you set one, and the time it ends.</li>
+            </ul>
+        </li>
+        <li>While a device shows its linking code, a pairing record with:
+            <ul>
+                <li>the one-time code;</li>
+                <li>the device's random ID and its type;</li>
+                <li>if the device is already linked, to add another parent's phone, its family's random ID;</li>
+                <li>its current settings;</li>
+                <li>the time the code was made;</li>
+                <li>once a parent's phone uses the code, that phone's random ID.</li>
+                <li>The code works once and for 10 minutes. The family and device records keep the used code, which no longer works.</li>
+            </ul>
+        </li>
+    </ul>
+    <p>What is not stored:</p>
+    <ul>
+        <li>Your child's name, age or photo, game results or progress, watch history, video titles, or the apps your child uses. The child's profile stays on the device.</li>
+        <li>The child's device reads only its own settings and its family record. It writes only its pairing record and the ids of the games and courses it gets after linking, which it adds to its own settings without changing anything a parent chose. It deletes its own record when you unlink it on that device, and it can remove a parent's phone from the family record.</li>
+        <li>Please do not use your child's name as the device name.</li>
+    </ul>
+    <p>Who handles it:</p>
+    <ul>
+        <li><strong>Google Firebase Authentication</strong> receives the random ID, the device's IP address, and technical details of the app and the device (the user agent). It uses them to sign the device in and to protect sign-in from abuse.</li>
+        <li><strong>Google Cloud Firestore</strong> stores the records.</li>
+        <li><strong>Google Firebase App Check</strong> checks that each request comes from the real PlayAndThen app. It uses Google Play Integrity on Android and Apple App Attest on iPhone and iPad, which send Google or Apple an integrity check of the app and the device.</li>
+        <li><strong>The Google code scanner</strong> (part of Google Play services) reads the linking code with the camera on an Android parent's phone.
+            <ul>
+                <li>The camera image stays on the phone.</li>
+                <li>Google receives the scanner's performance and error data, with device and app details and identifiers, for its own diagnostics.</li>
+                <li>On an iPhone, the scan runs on the device.</li>
+            </ul>
+        </li>
+    </ul>
+    <p>Google processes the remote control records and the sign-in data on our behalf, under Google Cloud's data processing terms. The random IDs and IP addresses are used only to sign devices in, keep the link secure and deliver the settings, never to contact anyone, build a profile or advertise. To make sure of this, the app sends these random IDs only to Google Firebase, and never links them to a name, an email address, a phone number or the events sent to Google Firebase Analytics. We do not sell them.</p>
+    <p>Where it is kept:</p>
+    <ul>
+        <li>Cloud Firestore keeps the records on Google Cloud servers in the United States.</li>
+        <li>Firebase Authentication runs only in Google's data centers in the United States. The random IDs, IP addresses and user agents are processed there.</li>
+        <li>Firebase App Check runs on Google's infrastructure worldwide.</li>
+    </ul>
+    <p>Why we keep it: to link your devices, to let a parent's phone change the settings on the child's device, to show which parents' phones are linked, and to keep everyone else out. Access rules let only a parent's phone in the family read all of the family's records and change the settings. Each child's device can read only its own settings and its family record, and the only change it can make to its settings is adding the ids of new games and courses.</p>
+    <p>How long it is kept, and how to delete it:</p>
+    <ul>
+        <li><strong>The pairing record</strong> is deleted by the child's device once the devices link, or when you cancel the code. A code nobody used stops working after 10 minutes. If the app closes before it deletes the code, no one can use that pairing record to link a device, and we delete it within a month.</li>
+        <li><strong>The other records</strong> are kept while the device is linked. If no parent's phone in the family opens remote control for 12 months, we delete the family's records, and its devices are unlinked; they keep their current settings.</li>
+        <li><strong>Unlinking</strong> a device, on the parent's phone or on the child's device, deletes that device's record and its settings.
+            <ul>
+                <li>When the last device in a family is unlinked, the family record stays until the parents' phones have not used it for 12 months; then we delete it. It holds the random family ID, the random IDs of the parents' phones with their type and when they joined, the date it was created and the last used code.</li>
+                <li>Each random ID stays in Firebase Authentication after unlinking until it has not been used for 12 months; then we delete it with its records. It is linked to nothing that identifies you.</li>
+            </ul>
+        </li>
+        <li><strong>Removing a parent's phone,</strong> on another parent's phone or on a linked child's device, deletes that phone's random ID, its type and when it joined from the family record. The last parent's phone cannot be removed: unlink the device instead.</li>
+        <li><strong>After a deletion,</strong> Google removes the data from its systems, including backups, within about 6 months.</li>
+        <li>Firebase Authentication keeps logged IP addresses for a few weeks.</li>
+        <li>App Check does not keep the integrity data or its tokens, and the tokens are valid for at most 7 days. Google deletes Play Integrity data after a fixed retention period.</li>
+        <li><strong>If you uninstall first:</strong> if you uninstall the app or clear its storage on a linked device before unlinking it, unlink that device from the other device. If no linked device is left, we delete the records once they have not been used for 12 months. They are linked only to random IDs, and we cannot tell which family they belong to.</li>
+    </ul>
+
+    <h3>PlayAndThen on iPhone and iPad</h3>
+    <p>On an iPhone or iPad, PlayAndThen is only the parent's remote control for PlayAndThen on a child's Android device. It has nothing for children, no purchases and no account.</p>
+    <ul>
+        <li>It signs in to Google Firebase without an account only when you open the parent's screen, after the parent question, and it uses Google Firebase App Check with Apple App Attest.</li>
+        <li>It sends only what Remote control above describes. The camera reads the linking code on the iPhone or iPad itself, and the image never leaves it.</li>
+        <li>It sends no usage statistics and no crash reports, and it does not track you: nothing it collects is used for advertising, combined with data from other companies' apps or websites, or given to data brokers.</li>
+    </ul>
+
     <p>Privacy policies of these providers: <a href="https://firebase.google.com/support/privacy">Firebase</a>, <a href="https://policies.google.com/privacy">Google</a> (also for Google Analytics on this website), <a href="https://www.revenuecat.com/privacy">RevenueCat</a>.</p>
 
     <h2>4. Children's privacy</h2>
-    <p>PlayAndThen is set up and controlled by a parent, and the child plays its games on the device. We do not knowingly collect personal information from children: the app asks for no names, accounts or contact details, shows no ads and does not use the advertising ID. The only information sent off the device is what is described above: crash reports, settings and subscription checks, usage statistics after the disclosure is accepted, and the language filter's diagnostics from Google ML Kit, all linked to random identifiers for the install, not to a name, and used to run, improve and fix the app; and the daily check for new games, which carries no identifier. Because this information is linked only to random identifiers, we cannot find one family's records; crash reports and usage statistics are deleted automatically, and a parent can ask us to delete a Pro subscription record (see <a href="https://playandthen.com/delete-data.html">how to delete your data</a>).</p>
+    <p>PlayAndThen is set up and controlled by a parent, and the child plays its games on the device. We do not knowingly collect personal information from children: the app asks for no accounts or contact details, shows no ads and does not use the advertising ID. The child's profile (the first name, age, boy or girl, picture and games' language) is kept only on the device and, if Android backup is on, in your own Google backup. It is never sent to us, and remote control sends none of it. The only information the app sends off the device is what is described above: crash reports, settings and subscription checks, usage statistics after the disclosure is accepted, and the language filter's diagnostics from Google ML Kit, all linked to random identifiers for the install, not to a name, and used to run, improve and fix the app; and the daily check for new games, which carries no identifier. If you link devices for remote control, the records described under Remote control in section 3 are also kept. They hold no child's name, age or watch history, and unlinking a device deletes that device's record and its settings. Because this information is linked only to random identifiers, we cannot find one family's records; crash reports and usage statistics are deleted automatically, and a parent can ask us to delete a Pro subscription record (see <a href="https://playandthen.com/delete-data.html">how to delete your data</a>).</p>
 
     <h2>5. How long we keep information</h2>
-    <p>Information on your device is kept until you delete it or uninstall the app. Information held by our service providers is kept only as long as needed for the purposes above: crash reports are deleted after 90 days and usage statistics after 14 months. Subscription records are kept while they are needed to confirm and restore a subscription, or until you ask us to delete them.</p>
+    <p>Information on your device is kept until you delete it or uninstall the app. If Android backup is on, the copy of the children's profiles, their course progress and the settings stays in the backup after an uninstall (section 7 says how to delete it). Information held by our service providers is kept only as long as needed for the purposes above: crash reports are deleted after 90 days and usage statistics after 14 months. Subscription records are kept while they are needed to confirm and restore a subscription, or until you ask us to delete them. Remote control records are kept while a device is linked, and unlinking deletes that device's record and its settings. Records not used for 12 months are deleted (see section 3).</p>
 
     <h2>6. Security</h2>
-    <p>Information sent to our service providers is encrypted in transit (HTTPS). Promotion status on the device is kept in encrypted storage.</p>
+    <p>Information sent to our service providers is encrypted in transit (HTTPS). Promotion status on the device is kept in encrypted storage. Remote control records are encrypted in transit and at rest. Access rules let only a parent's phone in the family read all of the family's and its devices' records and change the settings, and a pairing record can be read only with its one-time code. Each child's device can read only its own settings and its family record, and the only change it can make to its settings is adding the ids of new games and courses.</p>
 
     <h2>7. Your choices</h2>
     <ul>
         <li>You can turn off the PlayAndThen accessibility service at any time in the Android accessibility settings.</li>
-        <li>You can delete all on-device data by clearing the app's storage or uninstalling the app.</li>
-        <li>Uninstalling the app or clearing its storage also deletes its random identifiers; a new install gets new ones.</li>
+        <li>You can delete all on-device data by clearing the app's storage or uninstalling the app. If Android backup is on, a copy of the children's profiles, their course progress and the settings stays in your Google backup; you can delete it with this device's backup in your Google account.</li>
+        <li>Uninstalling the app or clearing its storage also deletes its random identifiers; a new install gets new ones. On a device linked for remote control, unlink it first: uninstalling does not delete its remote control records or its random ID in Google Firebase (see section 3).</li>
         <li>You can ask us to delete your Pro subscription record. Crash reports and usage statistics cannot be linked to you and are deleted automatically. <a href="https://playandthen.com/delete-data.html">How to delete your data</a> explains both.</li>
+        <li>You can unlink a device at any time. On the parent's phone, open Parent's phone, choose the device and tap Remove device. Or, on the child's device, open Settings and tap Disconnect. Either one deletes that device's record and its settings. To remove a parent's phone from the family: on another parent's phone, open Parent's phone; or on the child's device, open Settings and tap Add or remove a parent's phone. Then tap Remove under Parents' phones.</li>
     </ul>
 
     <h3>Your rights (EU and UK)</h3>
-    <p>If you are in the European Union or the United Kingdom, you can ask us for a copy of your Pro subscription record, or ask us to delete it, by email to <a href="mailto:mishaannatech@gmail.com">mishaannatech@gmail.com</a> with the Google Play order number from your receipt. Crash reports and usage statistics are linked only to random identifiers, so we cannot find yours; they are deleted automatically (see <a href="https://playandthen.com/delete-data.html">how to delete your data</a>). You also have the right to complain to the data protection authority where you live.</p>
+    <p>If you are in the European Union or the United Kingdom, you can ask us for a copy of your Pro subscription record, or ask us to delete it, by email to <a href="mailto:mishaannatech@gmail.com">mishaannatech@gmail.com</a> with the Google Play order number from your receipt. Crash reports and usage statistics are linked only to random identifiers, so we cannot find yours; they are deleted automatically (see <a href="https://playandthen.com/delete-data.html">how to delete your data</a>). You also have the right to complain to the data protection authority where you live. Unlinking a device in the app deletes that device's record and its settings. We cannot find the records from an email, because they are linked only to random IDs.</p>
 
     <h2 id="website">8. This website</h2>
     <p>This section is about the website (playandthen.com), not the app. The website uses Google Analytics 4 to count visits and see which links are used.</p>

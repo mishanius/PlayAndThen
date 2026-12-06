@@ -28,11 +28,11 @@
 </head>
 <body>
     <h1>Delete your PlayAndThen data</h1>
-    <p class="updated">Last updated: November 30, 2026</p>
-    <p>PlayAndThen has no accounts: the app never asks for a name or an email address, and the data it sends is linked only to random identifiers for the app install. So we cannot link stored data to a person. This page explains what you can delete and how. The <a href="https://playandthen.com/privacy-policy.html">privacy policy</a> describes each kind of data.</p>
+    <p class="updated">Last updated: December 6, 2026</p>
+    <p>PlayAndThen has no accounts: the app never asks for an email address, never sends us your children's profiles, and the data it sends is linked only to random identifiers: one for the app install and, if you use remote control, one for each phone and tablet that opens it and one for the family. So we cannot link stored data to a person. This page explains what you can delete and how. The <a href="https://playandthen.com/privacy-policy.html">privacy policy</a> describes each kind of data.</p>
 
     <h2>1. Data on your device</h2>
-    <p>Uninstall the app, or clear its storage (Settings &gt; Apps &gt; PlayAndThen &gt; Storage &gt; Clear storage). This deletes the app's data on the device, including its settings, game progress, statistics and the random identifiers. If you install the app again, it gets new random identifiers. One exception: after a Pro purchase, the subscription's random identifier is also kept in your Google account's backup (Google Block Store), so a new install can restore Pro.</p>
+    <p>Uninstall the app, or clear its storage (Settings &gt; Apps &gt; PlayAndThen &gt; Storage &gt; Clear storage). This deletes the app's data on the device, including its settings, game progress, statistics and the random identifiers. If you install the app again, it gets new random identifiers. Two exceptions: after a Pro purchase, the subscription's random identifier is also kept in your Google account's backup (Google Block Store), so a new install can restore Pro; and if Android backup is on, your children's profiles, their course progress and the app's settings are also in your own Google account's backup, which we cannot read, so a new install can restore them too. To delete that copy, delete this device's backup in your Google account. If the device is linked for remote control, unlink it first (section 4). Uninstalling alone does not delete the remote control records.</p>
 
     <h2>2. Pro subscription records</h2>
     <p>If you bought Pro, RevenueCat keeps a record of the subscription. To have it deleted, email <a href="mailto:mishaannatech@gmail.com?subject=Delete%20my%20PlayAndThen%20data">mishaannatech@gmail.com</a> with the Google Play order number from your receipt (it starts with GPA.). We find and delete that record within 30 days and confirm by email.</p>
@@ -41,7 +41,18 @@
     <h2>3. Crash reports and usage statistics</h2>
     <p>Crash reports (Google Firebase Crashlytics) and usage statistics (Google Firebase Analytics, only if you accepted the disclosure in the app) are linked only to random identifiers, never to a name or an email address, so we cannot find one family's records. They are deleted automatically: crash reports after 90 days and usage statistics after 14 months.</p>
 
-    <h2>4. Questions</h2>
+    <h2>4. Remote control records</h2>
+    <p>If you linked a child's device to a parent's phone, Google Firebase keeps the records that the privacy policy describes under Remote control: random IDs, the family's list of parents' phones (each one's type and when it joined), the device names you typed, the remote settings and when they changed.</p>
+    <ul>
+        <li>To delete them: on the parent's phone, open Parent's phone, choose the device and tap Remove device. Or, on the child's device, open Settings and tap Disconnect. Either one deletes that device's record and its settings.</li>
+        <li>To remove a parent's phone: on another parent's phone, open Parent's phone; or on the child's device, open Settings and tap Add or remove a parent's phone. Then tap Remove under Parents' phones. This deletes that phone's ID, type and join time from the family record. The last parent's phone cannot be removed: unlink the device instead.</li>
+        <li>When the last device in a family is unlinked, the family record stays until the parents' phones have not used it for 12 months; then we delete it. It holds the random family ID, the random IDs of the parents' phones with their type and when they joined, the date it was created and the last used code.</li>
+        <li>Each device's random ID stays in Google Firebase Authentication after unlinking until it has not been used for 12 months; then we delete it.</li>
+        <li>Google then removes the deleted data from its systems, including backups, within about 6 months.</li>
+        <li>If you uninstalled the app on a linked device first, unlink that device from the other device. If no linked device is left, we delete the records once they have not been used for 12 months. We cannot tell which records are yours: they hold no name, email address or anything else that points to your family.</li>
+    </ul>
+
+    <h2>5. Questions</h2>
     <p>Write to <a href="mailto:mishaannatech@gmail.com">mishaannatech@gmail.com</a>.</p>
 
     <footer><a href="https://playandthen.com/">PlayAndThen home</a> | <a href="https://playandthen.com/privacy-policy.html">Privacy policy</a> | <a href="https://playandthen.com/accessibility/">Accessibility statement</a> | <a href="https://playandthen.com/he/accessibility/" lang="he">הצהרת נגישות</a></footer>
