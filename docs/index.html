@@ -3,11 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><script>
   /* D50: a Hebrew device language or an Israel time zone gets the Hebrew page unless ?lang=en; ?lang=he always does.
-     That visitor, having chosen English, sees the switch to Hebrew (html.hl). Everyone else, crawlers too, sees no switch. */
+     That visitor, having chosen English, sees the switch to Hebrew (html.hl). Everyone else, crawlers too, sees no switch.
+     stop() first: the English page stops loading at once (stop() after replace() would cancel the redirect). */
   (function () { var q = /[?&]lang=(he|en)\b/.exec(location.search), n = navigator.languages || [navigator.language || ''], tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     var he = /^(he|iw)\b/i.test(n[0] || '') || /^Asia\/(Jerusalem|Tel_Aviv)$/.test(tz);
-    if (q ? q[1] === 'he' : he) window.ptGo = 1, location.replace('he/' + location.search.replace(/([?&])lang=he(&|$)/, '$1').replace(/[?&]$/, '') + location.hash);
+    if (q ? q[1] === 'he' : he) window.ptGo = 1, window.stop(), location.replace('he/' + location.search.replace(/([?&])lang=he(&|$)/, '$1').replace(/[?&]$/, '') + location.hash);
     else if (he) document.documentElement.className += ' hl'; })();
 </script><script>
   /* W-4: Google Analytics 4 with Consent Mode v2. Europe (by time zone): analytics denied, nothing loads until Accept in the
