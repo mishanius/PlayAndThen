@@ -179,12 +179,16 @@ html.he .monster { scale: -1 1; } /* the separate scale property: it never fight
 .shelf.pro::before { /* the middle plank between the two Pro rows */
   content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 30px); height: 22px; border-radius: 10px;
   background: linear-gradient(#E9B477 0 55%, #C98B4E 55%); box-shadow: 0 0 0 3px #0F2C73, 0 12px 0 rgba(0, 0, 0, .16); }
+@media (min-width: 601px) { /* five Pro games (the English page has no Hebrew-only ones): 3 and 2, centred, the size of the free ones */
+  .shelf.pro:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .shelf.pro:has(> :nth-child(5):last-child) > * { grid-column: span 2; } .shelf.pro:has(> :nth-child(5):last-child) > :nth-child(4) { grid-column: 2 / span 2; } }
 .game { background: #fff; color: var(--ink); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 0 #C8D4F2, 0 18px 30px rgba(0, 10, 60, .3); position: relative; z-index: 1; }
 .game > svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
 .game div { padding: 14px 18px 18px; }
 .game h3 { margin: 0; font: 600 20px/1.2 'Fredoka', system-ui, sans-serif; }
 .game p { margin-top: 5px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
 .shelf.free .game h3 { font-size: 23px; }
+@media (min-width: 601px) and (max-width: 640px) { .shelf.free .game h3 { font-size: 21px; } } /* to 620 px the card is too narrow for 'Instructions' at 23 px */
 .filter { margin: 60px auto 0; display: flex; gap: 18px; align-items: flex-start; max-width: 780px; padding: 22px 26px; border-radius: 26px; background: #183F98; color: #fff; }
 .filter svg { flex: 0 0 auto; width: 46px; height: 46px; }
 
@@ -376,7 +380,7 @@ footer .legal { margin-top: 18px; font-size: 14px; color: #B3BDD0; }
   .step h3 { font-size: 21px; margin-top: 4px; } .step p { margin: 4px 0 0; }
   .a11y { margin-top: 34px; text-align: start; }
   .shelf { padding: 0 6px; gap: 16px; } .shelf::after { display: none; } .shelf.free { grid-template-columns: 1fr 1fr; }
-  .shelf.free .game:nth-child(3) { grid-column: 1 / -1; display: grid; grid-template-columns: 46% 1fr; align-items: center; }
+  .shelf.free .game:nth-child(3), .shelf.pro .game:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 46% 1fr; align-items: center; }
   .shelf.pro { row-gap: 16px; }
   .game div { padding: 10px 12px 14px; } .game h3, .shelf.free .game h3 { font-size: 17px; } .game p { font-size: 14px; }
   .device { width: 250px; height: 400px; }
@@ -469,7 +473,7 @@ html.ask body { padding-bottom: 100px; } /* the end of the page can scroll clear
       <h1 data-t="h1">משחק למידה קצר באמצע זמן המסך</h1>
       <p class="lede" data-t="ledes">בזמן שהילד צופה <span class="nw">ב-YouTube</span> או <span class="nw">ב-YouTube Kids</span>, PlayAndThen מציג משחק למידה של כדקה, בקצב שאתם קובעים. ואז הסרטון ממשיך.</p>
       <div class="cta">
-        <a class="badge play" href="https://play.google.com/store/apps/details?id=com.ptitsyn.playandthen&amp;hl=iw">
+        <a class="badge play" href="https://play.google.com/store/apps/details?id=com.ptitsyn.playandthen&amp;hl=iw&amp;referrer=utm_source%3Dplayandthen.com%26utm_medium%3Dreferral%26utm_campaign%3Dhome-he">
           
           <img  src="../landing/google-play-badge-iw.png" alt="כעת ב-Google Play" width="646" height="250">
         </a>
@@ -640,7 +644,7 @@ html.ask body { padding-bottom: 100px; } /* the end of the page can scroll clear
   <section class="block-s s-faq" id="guides">
     <div class="wrap">
       <h2>מדריכים להורים</h2>
-      <ul class="guide-list"><li><a href="/he/guides/youtube-kids-language-filter/"><b>יוטיוב קידס בעברית: סינון שפה לסרטונים של הילדים</b><span>איך לשמור את הסרטונים של הילד בעברית, או בשתי שפות שבחרתם, <span class="nw">ב-YouTube</span> <span class="nw">וב-YouTube Kids</span>: פלייליסטים, ערוצים, צפייה משותפת וסינון השפה של PlayAndThen.</span></a></li><li><a href="/he/guides/youtube-screen-time/"><b>איך להגביל יוטיוב לילדים בגיל 3 עד 7: מדריך מעשי להורים</b><span>איך לצפות יחד, לבחור סרטונים מראש, לקבוע שגרה ונקודת עצירה ולסיים את זמן המסך בלי ריב. טיפים מעשיים להורים לילדים בגיל 3 עד 7.</span></a></li><li><a href="/he/guides/first-grade-prep/"><b>הכנה לכיתה א: משחקים קצרים בבית לשנת גן חובה</b><span>רעיונות להכנה לכיתה א בבית: צלילים וחרוזים, ספירה, אחיזת עיפרון, הוראה בשני שלבים ואריזת תיק. כמה דקות ביום, בלי ציוד מיוחד.</span></a></li><li><a href="/he/guides/kindergarten-prep/"><b>הכנה לגן בבית: מה אפשר לתרגל עם ילדים בני 3 עד 5</b><span>הכנה לגן בבית, בלי ציוד מיוחד: שגרת בוקר ופרידה קצרה, להתלבש ולאכול לבד, להקשיב להוראה אחת, לחכות לתור, וספירה וצבעים בתוך היום.</span></a></li><li><a href="/he/guides/logical-thinking/"><b>משחקי חשיבה לילדים בגילאי 3 עד 7, עם מה שיש בבית</b><span>משחקי חשיבה לילדים בגילאי 3 עד 7 עם חפצים מהבית: מיון, דפוסים, סידור לפי גודל, משחקי זיכרון ופאזלים, ואיך להקל או להקשות בכל משחק.</span></a></li></ul>
+      <ul class="guide-list"><li><a href="/he/guides/youtube-kids-language-filter/"><b>יוטיוב קידס בעברית: סינון שפה לסרטונים של הילדים</b><span>איך לשמור את הסרטונים של הילד בעברית, או בשתי שפות שבחרתם, <span class="nw">ב-YouTube</span> <span class="nw">וב-YouTube Kids</span>: פלייליסטים, ערוצים, צפייה משותפת וסינון השפה של PlayAndThen.</span></a></li><li><a href="/he/guides/youtube-screen-time/"><b>איך להגביל יוטיוב לילדים בגיל 3 עד 7: מדריך מעשי להורים</b><span>איך לצפות יחד, לבחור סרטונים מראש, לקבוע שגרה ונקודת עצירה ולסיים את זמן המסך בלי ריב. טיפים מעשיים להורים לילדים בגיל 3 עד 7.</span></a></li><li><a href="/he/guides/first-grade-prep/"><b>הכנה לכיתה א: משחקים קצרים בבית לשנת גן חובה</b><span>רעיונות להכנה לכיתה א בבית: צלילים וחרוזים, ספירה, אחיזת עיפרון, הוראה בשני שלבים ואריזת תיק. כמה דקות ביום, בלי ציוד מיוחד.</span></a></li><li><a href="/he/guides/kindergarten-prep/"><b>הכנה לגן בבית: מה אפשר לתרגל עם ילדים בני 3 עד 5</b><span>הכנה לגן בבית, בלי ציוד מיוחד: שגרת בוקר ופרידה קצרה, להתלבש ולאכול לבד, להקשיב להוראה אחת, לחכות לתור, וספירה וצבעים בתוך היום.</span></a></li><li><a href="/he/guides/logical-thinking/"><b>משחקי חשיבה לילדים בגילאי 3 עד 7, עם מה שיש בבית</b><span>משחקי חשיבה לילדים בגילאי 3 עד 7 עם חפצים מהבית: מיון, דפוסים, סידור לפי גודל, משחקי זיכרון ופאזלים, ואיך להקל או להקשות בכל משחק.</span></a></li><li><a href="/he/guides/following-directions/"><b>הבנת הוראות לילדים: משחקים קצרים בבית לגילאי 3 עד 7</b><span>משחקים להבנת הוראות, בלי דפי עבודה: הוראות <span class="nw">דו-שלביות</span>, מילות יחס כמו על ומתחת, משחקי הקשבה והוראות מורכבות לקראת כיתה א. כמה דקות ביום, עם מה שיש בבית.</span></a></li></ul>
     </div>
   </section>
 
@@ -665,7 +669,7 @@ html.ask body { padding-bottom: 100px; } /* the end of the page can scroll clear
         <h2 data-t="endh">נסו את שלושת המשחקים החינמיים</h2>
         <p data-t="endp">הממשק בעברית, באנגלית וברוסית.</p>
 
-        <a class="badge play" href="https://play.google.com/store/apps/details?id=com.ptitsyn.playandthen&amp;hl=iw">
+        <a class="badge play" href="https://play.google.com/store/apps/details?id=com.ptitsyn.playandthen&amp;hl=iw&amp;referrer=utm_source%3Dplayandthen.com%26utm_medium%3Dreferral%26utm_campaign%3Dhome-he">
           
           <img  src="../landing/google-play-badge-iw.png" alt="כעת ב-Google Play" width="646" height="250" loading="lazy">
         </a>
